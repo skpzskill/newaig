@@ -203,136 +203,138 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--
 </div>
 
 <!-- ARCHITECTURE -->
-<div class="page" id="pg-arch" style="min-height:calc(100vh - 54px);overflow-y:auto;padding:44px 36px 64px">
-<div style="max-width:1400px;margin:0 auto">
-<div style="text-align:center;margin-bottom:48px">
-<h1 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;margin-bottom:6px;color:var(--white)">AIGO Platform — End to End Architectural Flow</h1>
-<p style="font-size:13px;color:var(--text3)">EU AI Act Regulatory Parsing, Compliance Assessment & AI Governance Workflow</p>
+<div class="page" id="pg-arch" style="min-height:calc(100vh - 54px);overflow-y:auto;padding:32px 24px 64px;background:linear-gradient(135deg,#0a0f1f 0%,#0f1828 50%,#0a1220 100%)">
+<div style="max-width:1600px;margin:0 auto">
+<div style="text-align:center;margin-bottom:56px;padding:32px 24px;background:linear-gradient(135deg,rgba(99,102,241,.08) 0%,rgba(34,197,94,.06) 100%);border-radius:16px;border:1px solid rgba(99,102,241,.15)">
+<h1 style="font-size:32px;font-weight:800;letter-spacing:-0.6px;margin-bottom:12px;background:linear-gradient(135deg,var(--white),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">AIGO Platform — End to End Architectural Flow</h1>
+<p style="font-size:14px;color:var(--text2);max-width:800px;margin:0 auto">EU AI Act Regulatory Parsing, Compliance Assessment & AI Governance Workflow</p>
 </div>
 
-<div style="margin-bottom:18px">
-<h2 style="font-size:15px;font-weight:700;color:var(--white)">Regulatory Input & Parsing</h2>
+<div style="margin-bottom:28px;padding-left:12px;border-left:4px solid var(--accent)">
+<h2 style="font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px">→ Regulatory Input & Parsing</h2>
 </div>
 
-<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:18px;text-align:center;min-width:120px;color:var(--text2)">
-<div style="font-size:12px;font-weight:600;margin-top:8px">EU AI Act</div>
-<div style="font-size:9px;color:var(--text3);margin-top:2px">Regulation 2024/1689</div>
+<div style="display:flex;gap:24px;margin-bottom:48px;overflow-x:auto;padding-bottom:24px;scroll-behavior:smooth">
+<div style="background:linear-gradient(135deg,rgba(239,68,68,.08) 0%,rgba(249,115,22,.04) 100%);border:1.5px solid rgba(239,68,68,.3);border-radius:12px;padding:20px;text-align:center;min-width:140px;transition:all .3s;box-shadow:0 4px 12px rgba(239,68,68,.08)">
+<div style="font-size:28px;margin-bottom:8px">📋</div>
+<div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px">EU AI Act</div>
+<div style="font-size:10px;color:var(--lime);font-weight:600">Regulation 2024/1689</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">113 Articles / 13 Chapters</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Prohibited AI practices<br/>• High risk AI system rules<br/>• Transparency obligations<br/>• General purpose AI models</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(168,85,247,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(168,85,247,.25);border-radius:12px;padding:16px;min-width:220px;transition:all .3s;box-shadow:0 4px 12px rgba(168,85,247,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--accent)">📊 113 Articles / 13 Chapters</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Prohibited AI practices<br/>• High risk AI system rules<br/>• Transparency obligations<br/>• General purpose AI models</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">AI Regulation Parser</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Ingests full EU AI Act text<br/>• Extracts risk based controls<br/>• Maps provider vs deployer duties<br/>• Classifies by 4 risk tiers</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(6,182,212,.04) 100%);border:1.5px solid rgba(34,197,94,.3);border-radius:12px;padding:16px;min-width:230px;transition:all .3s;box-shadow:0 4px 12px rgba(34,197,94,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--lime)">🔧 AI Regulation Parser</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Ingests full EU AI Act text<br/>• Extracts risk based controls<br/>• Maps provider vs deployer duties<br/>• Classifies by 4 risk tiers</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Requirements Database</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Risk based requirements<br/>• 27 core articles<br/>• 8 obligation categories<br/>• Control mapping matrix</div>
-</div>
-</div>
-
-<div style="margin-bottom:18px">
-<h2 style="font-size:15px;font-weight:700;color:var(--white)">AI Inventory & Compliance Scanning</h2>
-</div>
-
-<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">AI Model Inventory</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• 18 high risk models<br/>• 8 departments organized<br/>• 6.3M users mapped<br/>• Risk level classified</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Compliance Scan Engine</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Scans each model vs 27 articles<br/>• Extracts evidence from systems<br/>• Cross validates (4-6 sources)<br/>• Generates compliance scores</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Violation Detection</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• 20 violations found<br/>• 12 Critical (60%)<br/>• 8 High (40%)<br/>• 200+ evidence points</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Evidence & Classification</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Database queries & APIs<br/>• Config audits<br/>• Multi step verification<br/>• Severity grading</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(59,130,246,.25);border-radius:12px;padding:16px;min-width:200px;transition:all .3s;box-shadow:0 4px 12px rgba(59,130,246,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--blue)">💾 Requirements Database</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Risk based requirements<br/>• 27 core articles<br/>• 8 obligation categories<br/>• Control mapping matrix</div>
 </div>
 </div>
 
-<div style="margin-bottom:18px">
-<h2 style="font-size:15px;font-weight:700;color:var(--white)">Analysis, Reporting & Compliance Outputs</h2>
+<div style="margin-bottom:28px;padding-left:12px;border-left:4px solid var(--lime)">
+<h2 style="font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px">→ AI Inventory & Compliance Scanning</h2>
 </div>
 
-<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Dashboards & Analytics</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Executive dashboard<br/>• Model inventory views<br/>• Violation monitor<br/>• Compliance scores</div>
+<div style="display:flex;gap:24px;margin-bottom:48px;overflow-x:auto;padding-bottom:24px">
+<div style="background:linear-gradient(135deg,rgba(163,230,53,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(163,230,53,.3);border-radius:12px;padding:16px;min-width:230px;transition:all .3s;box-shadow:0 4px 12px rgba(163,230,53,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--lime)">📦 AI Model Inventory</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• 18 high risk models<br/>• 8 departments organized<br/>• 6.3M users mapped<br/>• Risk level classified</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Compliance Outputs</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Risk & Gap Analysis<br/>• New Control Recommendations<br/>• Audit Readiness Docs<br/>• EU AI Act guide (27)</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(249,115,22,.08) 0%,rgba(239,68,68,.04) 100%);border:1.5px solid rgba(249,115,22,.25);border-radius:12px;padding:16px;min-width:230px;transition:all .3s;box-shadow:0 4px 12px rgba(249,115,22,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--orange)">🔍 Compliance Scan Engine</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Scans each model vs 27 articles<br/>• Extracts evidence from systems<br/>• Cross validates (4-6 sources)<br/>• Generates compliance scores</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Remediation Planning</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• 120+ remediation steps<br/>• Severity based prioritization<br/>• Timeline: 1 day to 6 months<br/>• Team ownership</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(239,68,68,.08) 0%,rgba(249,115,22,.04) 100%);border:1.5px solid rgba(239,68,68,.3);border-radius:12px;padding:16px;min-width:190px;transition:all .3s;box-shadow:0 4px 12px rgba(239,68,68,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--red)">⚠️ Violation Detection</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• 20 violations found<br/>• 12 Critical (60%)<br/>• 8 High (40%)<br/>• 200+ evidence points</div>
 </div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Implementation & Verify</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Execute fixes per team<br/>• Re scan remediated systems<br/>• Gather new evidence<br/>• Update compliance scores</div>
-</div>
-</div>
-
-<div style="margin-bottom:18px">
-<h2 style="font-size:15px;font-weight:700;color:var(--white)">Continuous Monitoring & Business Value</h2>
-</div>
-
-<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Continuous Monitoring</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Automated weekly scans<br/>• Quarterly full audits<br/>• Real time alerting<br/>• Regulatory tracking</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Regular Reporting</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Daily alerts<br/>• Weekly team updates<br/>• Monthly leadership dash<br/>• Quarterly board reports</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Continuous Improvement</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Team training programs<br/>• Process optimization<br/>• Knowledge sharing<br/>• Governance refinement</div>
-</div>
-<div style="display:flex;align-items:center;color:var(--text3)">→</div>
-<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px;background:rgba(163,230,53,.1)">
-<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--lime)">Business Value</div>
-<div style="font-size:11px;color:var(--text2);line-height:1.6">• Accelerate Compliance<br/>• Reduce Regulatory Risk<br/>• Adapt to Changes<br/>• Lower Audit Costs</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(6,182,212,.04) 100%);border:1.5px solid rgba(59,130,246,.25);border-radius:12px;padding:16px;min-width:190px;transition:all .3s;box-shadow:0 4px 12px rgba(59,130,246,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--cyan)">🔎 Evidence & Classification</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Database queries & APIs<br/>• Config audits<br/>• Multi step verification<br/>• Severity grading</div>
 </div>
 </div>
 
-<div style="display:flex;justify-content:flex-start;padding:16px 0;color:var(--text3);font-size:10px;font-weight:700;letter-spacing:0.5px">
-↻ LOOPS BACK TO AI INVENTORY — CONTINUOUS CYCLE
+<div style="margin-bottom:28px;padding-left:12px;border-left:4px solid var(--cyan)">
+<h2 style="font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px">→ Analysis, Reporting & Compliance Outputs</h2>
 </div>
 
-<div style="margin-bottom:18px">
-<h2 style="font-size:15px;font-weight:700;color:var(--white)">Key Platform Metrics</h2>
+<div style="display:flex;gap:24px;margin-bottom:48px;overflow-x:auto;padding-bottom:24px">
+<div style="background:linear-gradient(135deg,rgba(34,197,94,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(34,197,94,.25);border-radius:12px;padding:16px;min-width:200px;transition:all .3s;box-shadow:0 4px 12px rgba(34,197,94,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--green)">📈 Dashboards & Analytics</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Executive dashboard<br/>• Model inventory views<br/>• Violation monitor<br/>• Compliance scores</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(168,85,247,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(168,85,247,.25);border-radius:12px;padding:16px;min-width:230px;transition:all .3s;box-shadow:0 4px 12px rgba(168,85,247,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--purple)">📋 Compliance Outputs</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Risk & Gap Analysis<br/>• New Control Recommendations<br/>• Audit Readiness Docs<br/>• EU AI Act guide (27)</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(59,130,246,.08) 0%,rgba(6,182,212,.04) 100%);border:1.5px solid rgba(59,130,246,.25);border-radius:12px;padding:16px;min-width:230px;transition:all .3s;box-shadow:0 4px 12px rgba(59,130,246,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--blue)">🛠️ Remediation Planning</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• 120+ remediation steps<br/>• Severity based prioritization<br/>• Timeline: 1 day to 6 months<br/>• Team ownership</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(163,230,53,.08) 0%,rgba(34,197,94,.04) 100%);border:1.5px solid rgba(163,230,53,.3);border-radius:12px;padding:16px;min-width:210px;transition:all .3s;box-shadow:0 4px 12px rgba(163,230,53,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--lime)">✅ Implementation & Verify</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Execute fixes per team<br/>• Re scan remediated systems<br/>• Gather new evidence<br/>• Update compliance scores</div>
+</div>
 </div>
 
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);border:2px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:40px">
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">20</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Violations</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">18</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">AI Models</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">27</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Articles</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">6.3M</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Users</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">200+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Evidence</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">20.7%</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Avg Score</div></div>
-<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">80%+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Target</div></div>
+<div style="margin-bottom:28px;padding-left:12px;border-left:4px solid var(--blue)">
+<h2 style="font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px">→ Continuous Monitoring & Business Value</h2>
 </div>
 
-<div style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid var(--border-light);font-size:10px;color:var(--text3);letter-spacing:0.5px">
+<div style="display:flex;gap:24px;margin-bottom:48px;overflow-x:auto;padding-bottom:24px">
+<div style="background:linear-gradient(135deg,rgba(6,182,212,.08) 0%,rgba(59,130,246,.04) 100%);border:1.5px solid rgba(6,182,212,.25);border-radius:12px;padding:16px;min-width:210px;transition:all .3s;box-shadow:0 4px 12px rgba(6,182,212,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--cyan)">🔄 Continuous Monitoring</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Automated weekly scans<br/>• Quarterly full audits<br/>• Real time alerting<br/>• Regulatory tracking</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(249,115,22,.08) 0%,rgba(239,68,68,.04) 100%);border:1.5px solid rgba(249,115,22,.25);border-radius:12px;padding:16px;min-width:190px;transition:all .3s;box-shadow:0 4px 12px rgba(249,115,22,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--orange)">📢 Regular Reporting</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Daily alerts<br/>• Weekly team updates<br/>• Monthly leadership dash<br/>• Quarterly board reports</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(168,85,247,.08) 0%,rgba(99,102,241,.04) 100%);border:1.5px solid rgba(168,85,247,.25);border-radius:12px;padding:16px;min-width:210px;transition:all .3s;box-shadow:0 4px 12px rgba(168,85,247,.08)">
+<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:var(--purple)">📚 Continuous Improvement</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.7">• Team training programs<br/>• Process optimization<br/>• Knowledge sharing<br/>• Governance refinement</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--accent);font-weight:800;font-size:20px;flex-shrink:0">⟶</div>
+<div style="background:linear-gradient(135deg,rgba(163,230,53,.15) 0%,rgba(34,197,94,.1) 100%);border:2px solid rgba(163,230,53,.4);border-radius:12px;padding:16px;min-width:200px;transition:all .3s;box-shadow:0 6px 16px rgba(163,230,53,.12)">
+<div style="font-size:13px;font-weight:900;margin-bottom:10px;color:var(--lime)">💰 Business Value</div>
+<div style="font-size:11px;color:var(--text);line-height:1.7;font-weight:500">• Accelerate Compliance<br/>• Reduce Regulatory Risk<br/>• Adapt to Changes<br/>• Lower Audit Costs</div>
+</div>
+</div>
+
+<div style="padding:16px 20px;margin-bottom:48px;background:linear-gradient(90deg,rgba(99,102,241,.08),rgba(163,230,53,.08));border-radius:10px;border-left:4px solid var(--accent);display:flex;align-items:center;gap:8px">
+<span style="font-size:16px">🔁</span>
+<span style="color:var(--lime);font-size:11px;font-weight:700;letter-spacing:0.8px">LOOPS BACK TO AI INVENTORY — CONTINUOUS CYCLE</span>
+</div>
+
+<div style="margin-bottom:28px;padding-left:12px;border-left:4px solid var(--accent)">
+<h2 style="font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px">→ Key Platform Metrics</h2>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:48px">
+<div style="background:linear-gradient(135deg,rgba(239,68,68,.1),rgba(239,68,68,.02));border:1.5px solid rgba(239,68,68,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--red);margin-bottom:4px">20</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Violations</div></div>
+<div style="background:linear-gradient(135deg,rgba(168,85,247,.1),rgba(168,85,247,.02));border:1.5px solid rgba(168,85,247,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--purple);margin-bottom:4px">18</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">AI Models</div></div>
+<div style="background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(99,102,241,.02));border:1.5px solid rgba(99,102,241,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:4px">27</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Articles</div></div>
+<div style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.02));border:1.5px solid rgba(34,197,94,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--green);margin-bottom:4px">6.3M</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Users</div></div>
+<div style="background:linear-gradient(135deg,rgba(6,182,212,.1),rgba(6,182,212,.02));border:1.5px solid rgba(6,182,212,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--cyan);margin-bottom:4px">200+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Evidence</div></div>
+<div style="background:linear-gradient(135deg,rgba(249,115,22,.1),rgba(249,115,22,.02));border:1.5px solid rgba(249,115,22,.25);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--orange);margin-bottom:4px">20.7%</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Avg Score</div></div>
+<div style="background:linear-gradient(135deg,rgba(163,230,53,.1),rgba(163,230,53,.02));border:1.5px solid rgba(163,230,53,.3);border-radius:12px;text-align:center;padding:18px 12px;transition:all .3s"><div style="font-size:24px;font-weight:800;color:var(--lime);margin-bottom:4px">80%+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);font-weight:700">Target</div></div>
+</div>
+
+<div style="text-align:center;padding-top:28px;padding-bottom:16px;border-top:1px solid rgba(99,102,241,.15);font-size:11px;color:var(--text3);letter-spacing:0.8px;font-weight:700">
 AIGO Platform — EU AI Act Compliance Architectural Flow
 </div>
 </div>
