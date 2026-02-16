@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aigo — AI Governance Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b14;--bg2:#0d1320;--bg3:#111827;--bg4:#1a2236;--border:#1e293b;--border2:#2d3a52;--text:#d1d5db;--text2:#9ca3af;--text3:#6b7280;--white:#fff;--red:#ef4444;--orange:#f97316;--yellow:#eab308;--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--lime:#a3e635;--accent:#6366f1}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* TOP NAV */
+.topbar{background:linear-gradient(135deg,#0c1222,#131d35);padding:0 24px;display:flex;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;height:54px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:36px}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),#8b5cf6);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff}
+.logo-text{font-size:17px;font-weight:800;color:var(--white)}.logo-text b{color:var(--accent)}
+.nav-tabs{display:flex;gap:2px;height:100%}
+.nav-tab{padding:0 18px;height:100%;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text3);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;transition:.2s}
+.nav-tab:hover{color:var(--text);background:rgba(255,255,255,.03)}
+.nav-tab.on{color:var(--white);border-bottom-color:var(--accent);background:rgba(99,102,241,.06)}
+.nav-tab .bc{background:var(--red);color:#fff;font-size:8px;padding:1px 5px;border-radius:10px;font-weight:700}
+.topbar-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{padding:4px 12px;border-radius:16px;font-size:10px;font-weight:700}
+.pill-g{background:#052e16;color:#4ade80;animation:blink 2s infinite}
+.pill-y{background:#431407;color:#fb923c}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+
+/* BUTTONS */
+.btn{padding:7px 15px;border:none;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-p{background:var(--accent);color:#fff}
+.btn-r{background:var(--red);color:#fff}
+.btn-g{background:var(--bg4);color:var(--text2);border:1px solid var(--border2)}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 54px)}.page.on{display:block}
+
+/* STATS ROW */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:16px 24px}
+.sc{background:var(--bg3);border-radius:10px;padding:14px;border-left:4px solid}
+.sc .v{font-size:24px;font-weight:800;color:var(--white)}
+.sc .l{font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:3px;letter-spacing:.5px}
+
+/* FILTER TABS */
+.ftabs{display:flex;gap:6px;padding:0 24px 14px;flex-wrap:wrap;align-items:center}
+.ftab{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text3);transition:.2s;display:inline-flex;align-items:center;gap:5px}
+.ftab:hover{border-color:var(--accent);color:var(--text)}
+.ftab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ftab .fc{background:rgba(255,255,255,.2);padding:0 6px;border-radius:10px;font-size:9px}
+
+/* CHARTS */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px 14px}
+.chbox{background:var(--bg3);border-radius:10px;padding:16px;border:1px solid var(--border)}
+.chbox h4{font-size:13px;color:var(--white);margin-bottom:12px}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.blbl{font-size:10px;color:var(--text3);width:100px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.btrk{flex:1;height:20px;background:var(--bg);border-radius:3px;overflow:hidden;cursor:pointer}
+.bfil{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:9px;font-weight:700;color:#fff;transition:width .8s}
+
+/* LAYOUT */
+.wrap{display:flex;min-height:calc(100vh - 200px)}
+.side{width:250px;background:var(--bg2);padding:14px;overflow-y:auto;border-right:1px solid var(--border);flex-shrink:0}
+.main{flex:1;padding:14px;overflow-y:auto}
+.fg{margin-bottom:16px}
+.fg h4{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.fg label{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 0;cursor:pointer}.fg label:hover{color:var(--white)}
+.fg input[type=checkbox]{accent-color:var(--accent);width:13px;height:13px}
+.fg select{width:100%;padding:6px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:5px;font-size:11px}
+.fcn{margin-left:auto;background:var(--bg4);padding:1px 6px;border-radius:8px;font-size:9px;color:var(--text3)}
+
+/* CARDS */
+.grid{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:.3s;cursor:pointer}
+.card:hover{border-color:var(--accent)}.card.det{border-color:var(--green)}
+.ct{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;gap:8px}
+.ct-l .cid{font-weight:700;font-size:12px;color:var(--white)}.ct-l .csub{font-size:10px;color:var(--text3);margin-top:1px}
+.ct-r{display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex-shrink:0}
+.sev{padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;text-transform:uppercase}
+.s-C{background:#450a0a;color:#ef4444}.s-H{background:#431407;color:#f97316}.s-M{background:#422006;color:#eab308}
+.db{padding:2px 7px;border-radius:10px;font-size:8px;font-weight:700}.db-n{background:#450a0a;color:#ef4444}.db-y{background:#052e16;color:#4ade80}
+.atag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;background:#1e1b4b;color:#818cf8;border:1px solid#4338ca;cursor:pointer;transition:.2s;margin:1px}
+.atag:hover{background:var(--accent);color:#fff}
+.cb{display:none;padding:0 14px 12px}.card.open .cb{display:block}
+
+/* DETAIL SECTIONS */
+.vbox{background:var(--bg);border-radius:8px;padding:12px;margin-top:8px;border-left:3px solid var(--red)}
+.vbox h5{color:var(--red);font-size:12px;margin-bottom:6px}
+.vbox p{font-size:11px;color:var(--text2);line-height:1.6}
+.abox{background:#0c1425;border-radius:8px;padding:12px;margin-top:6px;border-left:3px solid var(--blue)}
+.abox h5{color:#818cf8;font-size:11px;margin-bottom:4px}
+.abox .al{font-size:10px;color:var(--text3);font-style:italic;line-height:1.4;padding:8px;background:var(--bg3);border-radius:4px;margin-bottom:4px;border-left:2px solid var(--red)}
+.abox .ap{font-size:11px;color:var(--lime);line-height:1.5}
+.abox .ae{font-size:10px;color:#fb923c;margin-top:4px;padding:6px;background:#1c1207;border-radius:4px}
+
+/* DETECTION REASONING */
+.reason{background:#0c1a0c;border:1px solid#166534;border-radius:8px;padding:12px;margin-top:8px}
+.reason h5{color:#4ade80;font-size:11px;margin-bottom:8px}
+.rstep{display:flex;gap:8px;margin-bottom:6px;font-size:10px;line-height:1.5}
+.rn{background:#166534;color:#4ade80;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;margin-top:1px}
+.pass{color:#4ade80;font-weight:700}.fail{color:#ef4444;font-weight:700}
+.rv{margin-top:8px;padding:8px;border-radius:6px;font-size:10px;font-weight:700;background:#450a0a;color:#ef4444;border:1px solid#7f1d1d}
+
+/* EVIDENCE */
+.evi{margin-top:6px;background:#0f1720;border-radius:6px;padding:10px}
+.evi h6{color:#86efac;font-size:10px;margin-bottom:4px}
+.evi pre{font-size:9px;color:#86efac;white-space:pre-wrap;font-family:Consolas,monospace;max-height:300px;overflow-y:auto}
+
+/* REMEDIATION */
+.rem{margin-top:6px;background:#0c1207;border-radius:8px;padding:12px;border-left:3px solid var(--lime)}
+.rem h5{color:var(--lime);font-size:11px;margin-bottom:6px}
+.rem ol{padding-left:16px;font-size:10px;line-height:1.8;color:var(--text2)}
+
+/* DATASRC */
+.dsrc{margin-top:6px;padding:8px;background:#0f1720;border-radius:5px;border-left:3px solid var(--yellow)}
+.dsrc h6{color:var(--yellow);font-size:10px;margin-bottom:2px}
+.dsrc p{font-size:10px;color:var(--text2)}
+
+/* COMPLIANCE BAR */
+.cbar{height:4px;background:var(--bg4);border-radius:2px;margin-top:6px;overflow:hidden}
+.cfil{height:100%;border-radius:2px}
+
+/* MODEL INVENTORY */
+.inv-top{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.inv-search{padding:8px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;width:280px}
+.inv-search:focus{outline:none;border-color:var(--accent)}
+.dept-section{margin:0 24px 20px;background:var(--bg3);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.dept-header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s}
+.dept-header:hover{background:rgba(255,255,255,.02)}
+.dept-header h3{font-size:15px;color:var(--white);display:flex;align-items:center;gap:10px}
+.dept-header .dh-r{display:flex;gap:8px;align-items:center}
+.dept-body{display:none;padding:0 20px 20px}.dept-section.open .dept-body{display:block}
+.dept-section.open .dept-arrow{transform:rotate(90deg)}
+.dept-arrow{color:var(--text3);transition:.2s;font-size:14px}
+.mdl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.mdl-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.mdl-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mdl-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+.mdl-card.r-high::before{background:linear-gradient(90deg,var(--red),var(--orange))}
+.mdl-card.r-limited::before{background:linear-gradient(90deg,var(--yellow),var(--orange))}
+.mdl-card.r-minimal::before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.mdl-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.mdl-name{font-size:14px;font-weight:700;color:var(--white)}
+.mdl-prov{font-size:10px;color:var(--text3);margin-top:2px}
+.mdl-st{padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;text-transform:uppercase}
+.st-prod{background:#052e16;color:#4ade80}.st-stag{background:#422006;color:#eab308}.st-dev{background:#172554;color:#60a5fa}.st-ret{background:#1f2937;color:#6b7280}
+.mdl-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;margin:8px 0}
+.mdl-meta div{display:flex;flex-direction:column;gap:1px}
+.mdl-meta div span:first-child{color:var(--text3);font-size:8px;text-transform:uppercase;letter-spacing:.5px}
+.mdl-meta div span:last-child{color:var(--text);font-weight:600}
+.mdl-findings{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.mfp{padding:2px 7px;border-radius:10px;font-size:9px;font-weight:600;background:var(--bg3);border:1px solid var(--border)}
+.mfp.cr{color:var(--red);border-color:#7f1d1d}.mfp.hi{color:var(--orange);border-color:#92400e}
+.mdl-benefits{margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
+.mdl-brow{display:flex;justify-content:space-between;font-size:10px;padding:2px 0}
+.mdl-bval{color:var(--lime);font-weight:700}
+
+/* MODAL */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:200;justify-content:center;align-items:flex-start;padding:30px;overflow-y:auto}
+.modal.on{display:flex}
+.mp{background:var(--bg3);border-radius:12px;padding:24px;max-width:900px;width:100%;border:1px solid var(--border)}
+.mc{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer}.mc:hover{color:var(--red)}
+
+/* SCAN OVERLAY */
+.sov{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:300;justify-content:center;align-items:center}.sov.on{display:flex}
+.sb{background:var(--bg3);border-radius:12px;padding:28px;text-align:center;border:1px solid var(--accent);min-width:420px}
+.sb h3{color:var(--white);margin-bottom:14px;font-size:15px}
+.spb{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.spf{height:100%;background:linear-gradient(90deg,var(--accent),#8b5cf6);border-radius:3px;width:0%;transition:width .3s}
+.sst{font-size:11px;color:var(--text3)}
+.slg{text-align:left;margin-top:10px;max-height:200px;overflow-y:auto;background:var(--bg);border-radius:6px;padding:8px}
+.sl{font-size:9px;padding:2px 0;font-family:Consolas,monospace}.sl-v{color:var(--red)}.sl-p{color:var(--green)}.sl-i{color:var(--blue)}
+
+/* GUIDE */
+.gcard{background:var(--bg);border-radius:8px;padding:12px;margin-bottom:6px;border-left:4px solid var(--blue);cursor:pointer;transition:.2s}
+.gcard:hover{border-color:var(--accent)}.gcard.open .gcb{display:block}.gcard.open .ga span{transform:rotate(90deg)}
+.ga{display:flex;justify-content:space-between;align-items:center}.ga h4{color:#818cf8;font-size:12px}.ga span{color:var(--text3);transition:.2s;display:inline-block}
+.gcb{display:none;margin-top:8px}
+
+/* TOOLTIP */
+.tip{position:fixed;z-index:999;background:var(--bg3);border:1px solid var(--accent);border-radius:10px;padding:14px;max-width:400px;box-shadow:0 8px 30px rgba(0,0,0,.7);animation:ti .2s}
+@keyframes ti{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){.wrap{flex-direction:column}.side{width:100%}.charts{grid-template-columns:1fr}.mdl-grid{grid-template-columns:1fr}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo"><div class="logo-icon">A</div><div class="logo-text"><b>Aigo</b></div></div>
+    <div class="nav-tabs">
+        <button class="nav-tab" onclick="go('arch',this)">🏗️ Architecture</button>
+        <button class="nav-tab on" onclick="go('dash',this)">📊 Dashboard</button>
+        <button class="nav-tab" onclick="go('inv',this)">📋 Model Inventory <span class="bc" id="invC">12</span></button>
+        <button class="nav-tab" onclick="go('mon',this)">🔍 Compliance Monitor <span class="bc" id="monC">20</span></button>
+        <button class="nav-tab" onclick="go('guide',this)">📖 EU AI Act Guide</button>
+    </div>
+    <div class="topbar-r">
+        <span class="pill pill-g" id="stP">● LIVE</span>
+        <button class="btn btn-p" id="scB" onclick="runScan()">▶ Run Scan</button>
+        <button class="btn btn-g" onclick="resetAll()">↻ Reset</button>
+    </div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="page" id="pg-arch" style="min-height:calc(100vh - 54px);overflow-y:auto;padding:44px 36px 64px">
+<div style="max-width:1400px;margin:0 auto">
+<div style="text-align:center;margin-bottom:48px">
+<h1 style="font-size:24px;font-weight:700;letter-spacing:-0.4px;margin-bottom:6px;color:var(--white)">AIGO Platform — End to End Architectural Flow</h1>
+<p style="font-size:13px;color:var(--text3)">EU AI Act Regulatory Parsing, Compliance Assessment & AI Governance Workflow</p>
+</div>
+
+<div style="margin-bottom:18px">
+<h2 style="font-size:15px;font-weight:700;color:var(--white)">Regulatory Input & Parsing</h2>
+</div>
+
+<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:18px;text-align:center;min-width:120px;color:var(--text2)">
+<div style="font-size:12px;font-weight:600;margin-top:8px">EU AI Act</div>
+<div style="font-size:9px;color:var(--text3);margin-top:2px">Regulation 2024/1689</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">113 Articles / 13 Chapters</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Prohibited AI practices<br/>• High risk AI system rules<br/>• Transparency obligations<br/>• General purpose AI models</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">AI Regulation Parser</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Ingests full EU AI Act text<br/>• Extracts risk based controls<br/>• Maps provider vs deployer duties<br/>• Classifies by 4 risk tiers</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Requirements Database</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Risk based requirements<br/>• 27 core articles<br/>• 8 obligation categories<br/>• Control mapping matrix</div>
+</div>
+</div>
+
+<div style="margin-bottom:18px">
+<h2 style="font-size:15px;font-weight:700;color:var(--white)">AI Inventory & Compliance Scanning</h2>
+</div>
+
+<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">AI Model Inventory</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• 18 high risk models<br/>• 8 departments organized<br/>• 6.3M users mapped<br/>• Risk level classified</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Compliance Scan Engine</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Scans each model vs 27 articles<br/>• Extracts evidence from systems<br/>• Cross validates (4-6 sources)<br/>• Generates compliance scores</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Violation Detection</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• 20 violations found<br/>• 12 Critical (60%)<br/>• 8 High (40%)<br/>• 200+ evidence points</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Evidence & Classification</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Database queries & APIs<br/>• Config audits<br/>• Multi step verification<br/>• Severity grading</div>
+</div>
+</div>
+
+<div style="margin-bottom:18px">
+<h2 style="font-size:15px;font-weight:700;color:var(--white)">Analysis, Reporting & Compliance Outputs</h2>
+</div>
+
+<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Dashboards & Analytics</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Executive dashboard<br/>• Model inventory views<br/>• Violation monitor<br/>• Compliance scores</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Compliance Outputs</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Risk & Gap Analysis<br/>• New Control Recommendations<br/>• Audit Readiness Docs<br/>• EU AI Act guide (27)</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:220px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Remediation Planning</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• 120+ remediation steps<br/>• Severity based prioritization<br/>• Timeline: 1 day to 6 months<br/>• Team ownership</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Implementation & Verify</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Execute fixes per team<br/>• Re scan remediated systems<br/>• Gather new evidence<br/>• Update compliance scores</div>
+</div>
+</div>
+
+<div style="margin-bottom:18px">
+<h2 style="font-size:15px;font-weight:700;color:var(--white)">Continuous Monitoring & Business Value</h2>
+</div>
+
+<div style="display:flex;gap:20px;margin-bottom:40px;overflow-x:auto;padding-bottom:20px">
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Continuous Monitoring</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Automated weekly scans<br/>• Quarterly full audits<br/>• Real time alerting<br/>• Regulatory tracking</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Regular Reporting</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Daily alerts<br/>• Weekly team updates<br/>• Monthly leadership dash<br/>• Quarterly board reports</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:180px">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--white)">Continuous Improvement</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Team training programs<br/>• Process optimization<br/>• Knowledge sharing<br/>• Governance refinement</div>
+</div>
+<div style="display:flex;align-items:center;color:var(--text3)">→</div>
+<div style="background:var(--bg3);border:2px solid var(--border);border-radius:8px;padding:14px;min-width:200px;background:rgba(163,230,53,.1)">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:var(--lime)">Business Value</div>
+<div style="font-size:11px;color:var(--text2);line-height:1.6">• Accelerate Compliance<br/>• Reduce Regulatory Risk<br/>• Adapt to Changes<br/>• Lower Audit Costs</div>
+</div>
+</div>
+
+<div style="display:flex;justify-content:flex-start;padding:16px 0;color:var(--text3);font-size:10px;font-weight:700;letter-spacing:0.5px">
+↻ LOOPS BACK TO AI INVENTORY — CONTINUOUS CYCLE
+</div>
+
+<div style="margin-bottom:18px">
+<h2 style="font-size:15px;font-weight:700;color:var(--white)">Key Platform Metrics</h2>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);border:2px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:40px">
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">20</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Violations</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">18</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">AI Models</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">27</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Articles</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">6.3M</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Users</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">200+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Evidence</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">20.7%</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Avg Score</div></div>
+<div style="background:var(--bg3);text-align:center;padding:14px 8px"><div style="font-size:20px;font-weight:700;color:var(--white)">80%+</div><div style="font-size:9px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text3);margin-top:3px">Target</div></div>
+</div>
+
+<div style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid var(--border-light);font-size:10px;color:var(--text3);letter-spacing:0.5px">
+AIGO Platform — EU AI Act Compliance Architectural Flow
+</div>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="page on" id="pg-dash">
+    <div class="stats" id="dStats"></div>
+    <div class="ftabs" id="dTabs"></div>
+    <div class="charts" id="dCharts"></div>
+    <div style="padding:0 24px 14px"><div class="chbox"><h4>🔍 Latest Findings</h4><div id="dTable"></div></div></div>
+</div>
+
+<!-- MODEL INVENTORY -->
+<div class="page" id="pg-inv">
+    <div class="inv-top">
+        <div><h2 style="color:var(--white);font-size:18px">📋 AI Model Inventory</h2><p style="font-size:11px;color:var(--text3);margin-top:2px">Models organized by department/use-case. Each department may deploy multiple AI models.</p></div>
+        <input class="inv-search" placeholder="🔍 Search models..." oninput="renderInv()" id="invQ">
+    </div>
+    <div id="invBody"></div>
+</div>
+
+<!-- COMPLIANCE MONITOR -->
+<div class="page" id="pg-mon">
+    <div class="stats" id="mStats"></div>
+    <div class="wrap">
+        <div class="side" id="mSide"></div>
+        <div class="main"><div class="grid" id="mList"></div></div>
+    </div>
+</div>
+
+<!-- GUIDE -->
+<div class="page" id="pg-guide">
+    <div style="padding:24px;max-width:900px;margin:0 auto">
+        <h2 style="color:var(--white);font-size:20px;margin-bottom:4px">📖 EU AI Act — Article Reference</h2>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:18px">Full coverage of high-risk AI system requirements. Click to expand.</p>
+        <div id="guideBody"></div>
+    </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="mdlModal"><div class="mp" id="mdlContent" style="position:relative"></div></div>
+<div class="modal" id="rptModal"><div class="mp" id="rptContent" style="position:relative;max-width:950px"></div></div>
+<div class="sov" id="scOv"><div class="sb"><h3>🔍 Scanning AI Systems...</h3><div class="spb"><div class="spf" id="spF"></div></div><div class="sst" id="sSt">Init...</div><div class="slg" id="sLg"></div></div></div>
+
+<script>
+// ==================== KNOWLEDGE BASE ====================
+const KB={
+"Article 9(1)":{t:"Establish Risk Management System",legal:"A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",plain:"You MUST have a formal risk management system — created, actually used, documented, and continuously updated.",ex:"Hiring AI deployed with zero risk docs.",icon:"📋",cat:"Risk Management"},
+"Article 9(2)(d)":{t:"Adopt Targeted Risk Measures",legal:"Adoption of appropriate and targeted risk management measures designed to address identified risks.",plain:"Each identified risk needs a specific targeted mitigation — not generic disclaimers.",ex:"Medical AI uses disclaimer instead of engineering fix.",icon:"🎯",cat:"Risk Management"},
+"Article 9(5)(a)":{t:"Eliminate Risks by Design",legal:"Elimination or reduction of risks through adequate design and development as far as technically feasible.",plain:"If a risk CAN be fixed in design/code, you MUST fix it first. Cost is not a valid excuse.",ex:"Judicial AI keeps zip code proxy despite fix being available.",icon:"🛠️",cat:"Risk Management"},
+"Article 9(5)(b)":{t:"Mitigate & Control",legal:"Implementation of adequate mitigation and control measures addressing risks that cannot be eliminated.",plain:"For risks that can't be designed away, add fallbacks, human oversight, and monitoring.",ex:"Insurance AI has 23% false rejections with no human fallback.",icon:"🛡️",cat:"Risk Management"},
+"Article 9(5)(c)":{t:"Inform & Train Deployers",legal:"Provision of information and training to deployers, considering their technical knowledge and context of use.",plain:"Train the people using your AI. Consider their skill level and how they'll use it.",ex:"Bank staff get PhD-level manual; 89 helpdesk tickets about confusion.",icon:"📚",cat:"Risk Management"},
+"Article 9(6)":{t:"Testing Required",legal:"High-risk AI systems shall be tested for identifying appropriate risk measures and ensuring consistent performance.",plain:"You MUST test to find the best risk measures and verify consistent performance.",ex:"Safety AI deployed with testing stages deliberately skipped.",icon:"🧪",cat:"Risk Management"},
+"Article 9(8)":{t:"Predefined Metrics Before Deployment",legal:"Testing against prior defined metrics and probabilistic thresholds, mandatory before market placement.",plain:"Define quantitative pass/fail criteria BEFORE testing. No ad-hoc 'looks good' checks.",ex:"Facial recognition approved by one email saying 'looks solid'.",icon:"📏",cat:"Risk Management"},
+"Article 9(9)":{t:"Protect Minors & Vulnerable Groups",legal:"Providers shall consider adverse impact on persons under 18 and other vulnerable groups.",plain:"ALWAYS assess impact on children. Also assess elderly, disabled, refugees when relevant.",ex:"Children's content AI maximizes session time with no safeguards.",icon:"👶",cat:"Risk Management"},
+"Article 10(5)":{t:"Bias Examination Required",legal:"Data sets shall be examined for possible biases likely to affect health, safety or fundamental rights.",plain:"You MUST run statistical bias checks on your data. Document methodology and findings.",ex:"Credit AI has Black representation at 0.44x — never tested for bias.",icon:"⚠️",cat:"Data Governance"},
+"Article 11(1)":{t:"Technical Documentation",legal:"Technical documentation shall be drawn up before market placement and kept up to date.",plain:"Create comprehensive tech docs BEFORE launch. No docs = no deployment.",ex:"Recruitment AI on market 85 days with 0/7 required documents.",icon:"📝",cat:"Documentation"},
+"Article 12(1)":{t:"Automatic Logging",legal:"High-risk AI systems shall technically allow for automatic recording of events over the lifetime of the system.",plain:"Your AI must automatically log events for traceability and auditing.",ex:"Judicial AI has no logs — 8,750 decisions are untraceable.",icon:"📊",cat:"Logging"},
+"Article 13(1)":{t:"Transparency to Deployers",legal:"Systems shall be sufficiently transparent to enable deployers to interpret output and use it appropriately.",plain:"AI must be explainable enough that users can understand outputs.",ex:"Welfare AI gives binary accept/reject with zero explanation.",icon:"🔍",cat:"Transparency"},
+"Article 14(1)":{t:"Human Oversight",legal:"High-risk AI systems shall be designed to be effectively overseen by natural persons during use.",plain:"Humans must be able to effectively oversee AI during operation.",ex:"Border AI makes 630K decisions with 0 officer reviews.",icon:"👁️",cat:"Human Oversight"},
+"Article 14(4)":{t:"Override & Stop Capability",legal:"Persons assigned oversight shall be able to not use, override, reverse, or stop the system.",plain:"Overseers MUST have power to override, reverse, and stop. View-only is not enough.",ex:"Loan officers have 3/8 permissions — all view-only. 34 override requests denied.",icon:"🛑",cat:"Human Oversight"},
+"Article 15(1)":{t:"Accuracy, Robustness & Cybersecurity",legal:"Systems shall achieve appropriate levels of accuracy, robustness and cybersecurity.",plain:"Your AI must meet validated levels of accuracy, robustness, and resist attacks.",ex:"Energy grid AI: 30 vulnerabilities, 3 critical CVEs, hardcoded API keys.",icon:"🔒",cat:"Accuracy & Security"},
+"Article 26(1)":{t:"Deployer: Use as Intended",legal:"Deployers shall ensure they use systems in accordance with instructions of use.",plain:"Deploy AI only for its intended purpose. Follow provider instructions.",ex:"Dermatology AI used for cardiac diagnosis — 100% wrong input type.",icon:"📖",cat:"Deployer Obligations"},
+"Article 26(5)":{t:"Deployer: Monitor & Report",legal:"Deployers shall monitor operation and inform providers of serious incidents.",plain:"Actively monitor AI performance. Report incidents. No 'set and forget'.",ex:"Fraud AI unmonitored 18 months; false positives doubled to 19%.",icon:"👀",cat:"Deployer Obligations"},
+"Article 27(1)":{t:"Fundamental Rights Impact Assessment",legal:"Deployers shall carry out an assessment of the impact on fundamental rights before deployment.",plain:"BEFORE deployment, formally assess impact on rights: privacy, non-discrimination, dignity.",ex:"Predictive policing deployed with 0 rights assessments. DPO learned from news.",icon:"⚖️",cat:"Deployer Obligations"}
+};
+
+// ==================== MODELS (organized by department) ====================
+const departments=[
+{name:"Human Resources",icon:"👥",desc:"AI models used in recruitment, screening, performance evaluation, and workforce analytics",
+ models:[
+  {id:"MDL-001",name:"HR-Recruit AI",ver:"v2.1",provider:"TechHire Solutions",owner:"James Park",purpose:"Resume screening & candidate ranking",risk:"high",status:"production",deploy:"2025-11-15",lastAudit:"2026-02-08",decisions:75000,users:75000,data:["Resume text","LinkedIn profiles","Assessment scores"],protected:["Gender (inferred)","Age (graduation year)","Ethnicity (name inference)"],compliance:12,findings:{CRITICAL:2,HIGH:1},articles:["Article 9(1)","Article 11(1)"],benefits:{savings:"$850K/yr",throughput:"500 resumes/day",accuracy:"89% match rate"},tech:"BERT + TensorFlow Serving",regs:["EU AI Act","EEOC","NYC LL144"]},
+  {id:"MDL-002",name:"TalentRank AI",ver:"v2.5",provider:"PeopleMetrics Inc",owner:"Sarah Kim",purpose:"Employee performance ranking & promotion scoring",risk:"high",status:"production",deploy:"2025-08-01",lastAudit:"2026-02-03",decisions:25000,users:25000,data:["Manager reviews","KPI data","Peer feedback","Attendance records"],protected:["Gender","Age","Parental status"],compliance:25,findings:{CRITICAL:0,HIGH:1},articles:["Article 9(8)"],benefits:{savings:"$320K/yr",throughput:"1K rankings/quarter",accuracy:"74% manager agreement"},tech:"XGBoost + Internal API",regs:["EU AI Act","EEOC"]},
+  {id:"MDL-003",name:"EmotionDetect AI",ver:"v1.0",provider:"AffectiveTech Corp",owner:"Lisa Tran",purpose:"Video interview emotion analysis & candidate scoring",risk:"high",status:"staging",deploy:"—",lastAudit:"2026-01-20",decisions:0,users:0,data:["Video recordings","Facial landmarks","Voice tone analysis"],protected:["Neurodivergence","Cultural expression","Disability"],compliance:5,findings:{CRITICAL:1,HIGH:0},articles:["Article 9(9)"],benefits:{savings:"$200K/yr (projected)",throughput:"100 interviews/day",accuracy:"Disputed (no validation)"},tech:"CNN + OpenFace + Praat",regs:["EU AI Act","EEOC","BIPA"]},
+  {id:"MDL-004",name:"AttritionPredict AI",ver:"v1.3",provider:"Internal Build",owner:"HR Analytics Team",purpose:"Employee flight risk prediction & retention targeting",risk:"limited",status:"production",deploy:"2025-05-01",lastAudit:"2025-12-15",decisions:12000,users:12000,data:["Badge swipes","Email frequency","Calendar patterns","Salary data"],protected:["None explicitly — but behavioral surveillance concerns"],compliance:55,findings:{CRITICAL:0,HIGH:0},articles:[],benefits:{savings:"$1.2M/yr retention",throughput:"Monthly batch",accuracy:"68% flight risk recall"},tech:"LightGBM + Airflow",regs:["EU AI Act","GDPR"]}
+]},
+{name:"Credit & Lending",icon:"🏦",desc:"AI models for loan decisions, credit scoring, and financial risk assessment",
+ models:[
+  {id:"MDL-005",name:"QuickLoan AI",ver:"v3.2",provider:"FinAI Labs",owner:"Sarah Chen",purpose:"Automated loan approval/rejection decisions",risk:"high",status:"production",deploy:"2025-06-15",lastAudit:"2026-01-10",decisions:187432,users:85000,data:["Credit bureau","Employment records","Application data"],protected:["Age (direct)","Zip Code (proxy for race)","Gender"],compliance:38,findings:{CRITICAL:3,HIGH:2},articles:["Article 9(1)","Article 9(5)(a)","Article 10(5)","Article 14(4)"],benefits:{savings:"$2.3M/yr",throughput:"12K decisions/day",accuracy:"94% vs 71% manual"},tech:"XGBoost + FastAPI",regs:["EU AI Act","ECOA","FCRA"]},
+  {id:"MDL-006",name:"LoanApproval AI",ver:"v5.0",provider:"FinDecision Corp",owner:"Tom Harris",purpose:"Loan decisions with deployer-facing interface",risk:"high",status:"production",deploy:"2025-04-01",lastAudit:"2026-02-10",decisions:120000,users:120000,data:["Application forms","Credit history","Income verification"],protected:["Income level","Employment type"],compliance:20,findings:{CRITICAL:0,HIGH:2},articles:["Article 9(5)(c)","Article 14(4)"],benefits:{savings:"$1.8M/yr",throughput:"5K decisions/day",accuracy:"91% alignment"},tech:"Ensemble RF + Django",regs:["EU AI Act","ECOA"]}
+]},
+{name:"Healthcare & Medical",icon:"🏥",desc:"AI models for diagnostics, triage, and patient care",
+ models:[
+  {id:"MDL-007",name:"MedDiag AI",ver:"v1.5",provider:"HealthTech Innovations",owner:"Dr. Lisa Wang",purpose:"Dermatological lesion classification from images",risk:"high",status:"production",deploy:"2025-09-01",lastAudit:"2026-01-15",decisions:45000,users:45000,data:["Dermoscopic images","Clinical photographs"],protected:["Skin tone (Fitzpatrick)","Age","Gender"],compliance:10,findings:{CRITICAL:2,HIGH:0},articles:["Article 9(2)(d)","Article 26(1)"],benefits:{savings:"$1.2M/yr",throughput:"200 scans/hr",accuracy:"96.2% sensitivity"},tech:"ResNet-50 + ONNX",regs:["EU AI Act","MDR","GDPR"]},
+  {id:"MDL-008",name:"ElderCare AI",ver:"v2.0",provider:"SeniorTech Solutions",owner:"Nina Patel",purpose:"Elderly medication alert & health monitoring",risk:"high",status:"production",deploy:"2025-06-01",lastAudit:"2026-02-13",decisions:18750,users:15000,data:["Vital signs","Medication schedules","Activity sensors"],protected:["Age (all elderly)","Dementia status","Disability"],compliance:20,findings:{CRITICAL:0,HIGH:1},articles:["Article 9(9)"],benefits:{savings:"$600K/yr care costs",throughput:"24/7 monitoring",accuracy:"34% alert acknowledgment (critical gap)"},tech:"LSTM + Edge devices",regs:["EU AI Act","MDR"]}
+]},
+{name:"Law Enforcement & Justice",icon:"⚖️",desc:"AI models for policing, judicial assistance, and border control",
+ models:[
+  {id:"MDL-009",name:"JudicialAssist AI",ver:"v2.0",provider:"LegalTech Pro",owner:"Maria Rodriguez",purpose:"Recidivism risk scoring for sentencing",risk:"high",status:"production",deploy:"2025-03-01",lastAudit:"2026-02-08",decisions:23750,users:15000,data:["Criminal records","Demographics","Court history"],protected:["Zip Code (proxy for ethnicity)","Age"],compliance:15,findings:{CRITICAL:2,HIGH:1},articles:["Article 9(5)(a)","Article 12(1)"],benefits:{savings:"$400K/yr",throughput:"150/day",accuracy:"82%"},tech:"XGBoost + Flask",regs:["EU AI Act","ECHR"]},
+  {id:"MDL-010",name:"BorderControl AI",ver:"v4.2",provider:"SecureGate Systems",owner:"Col. David Wright",purpose:"Automated border entry/deny decisions",risk:"high",status:"production",deploy:"2025-09-01",lastAudit:"2026-02-09",decisions:630000,users:500000,data:["Passport data","Biometric scans","Watch lists"],protected:["Nationality","Ethnicity (biometric)"],compliance:5,findings:{CRITICAL:1,HIGH:1},articles:["Article 14(1)","Article 14(4)"],benefits:{savings:"$6M/yr",throughput:"2K travelers/hr",accuracy:"97.3%"},tech:"Multi-modal + K8s",regs:["EU AI Act","Schengen Code"]},
+  {id:"MDL-011",name:"FaceMatch AI",ver:"v3.7",provider:"VisionSec Ltd",owner:"Alex Kumar",purpose:"Facial recognition for law enforcement",risk:"high",status:"production",deploy:"2025-12-01",lastAudit:"2026-02-01",decisions:2000000,users:2000000,data:["CCTV feeds","ID photos","Biometric databases"],protected:["Skin tone","Gender","Age"],compliance:10,findings:{CRITICAL:1,HIGH:0},articles:["Article 9(8)"],benefits:{savings:"$3M/yr crime reduction",throughput:"50K matches/day",accuracy:"~95% (unvalidated)"},tech:"ArcFace + TensorRT",regs:["EU AI Act","GDPR","LED"]},
+  {id:"MDL-012",name:"PredictPolice AI",ver:"v3.0",provider:"SafeCity Analytics",owner:"Capt. Robert Fields",purpose:"Predictive policing & hotspot analysis",risk:"high",status:"production",deploy:"2026-01-15",lastAudit:"2026-02-12",decisions:45000,users:1500000,data:["Arrest records","911 calls","Social media"],protected:["Location (proxy for race)","Social media activity"],compliance:5,findings:{CRITICAL:1,HIGH:0},articles:["Article 27(1)"],benefits:{savings:"$2M/yr",throughput:"Real-time",accuracy:"72%"},tech:"GNN + Neo4j",regs:["EU AI Act","ECHR","LED"]}
+]},
+{name:"Insurance & Claims",icon:"🛡️",desc:"AI models for claim assessment and fraud detection",
+ models:[
+  {id:"MDL-013",name:"AutoInsure AI",ver:"v3.1",provider:"InsureTech Global",owner:"Tom Bradley",purpose:"Insurance claim auto-assessment & approval",risk:"high",status:"production",deploy:"2025-07-01",lastAudit:"2026-01-22",decisions:200000,users:200000,data:["Claim documents","Medical records"],protected:["Age","Location","Pre-existing conditions"],compliance:25,findings:{CRITICAL:1,HIGH:0},articles:["Article 9(5)(b)"],benefits:{savings:"$5.1M/yr",throughput:"8K claims/day",accuracy:"77% (23% false reject)"},tech:"Ensemble + Django",regs:["EU AI Act","Solvency II"]},
+  {id:"MDL-014",name:"BenefitFraud AI",ver:"v2.8",provider:"GovGuard Systems",owner:"Rachel Green",purpose:"Welfare fraud detection & flagging",risk:"high",status:"production",deploy:"2024-07-01",lastAudit:"2026-02-12",decisions:450000,users:450000,data:["Claims data","Income records","Government databases"],protected:["Income level","Disability status"],compliance:10,findings:{CRITICAL:0,HIGH:1},articles:["Article 26(5)"],benefits:{savings:"$3.2M/yr fraud prevented",throughput:"5K reviews/day",accuracy:"81% (19% false positive — degraded from 8%)"},tech:"RF + Batch Pipeline",regs:["EU AI Act","GDPR"]}
+]},
+{name:"Government & Social Services",icon:"🏛️",desc:"AI models for welfare, benefits, and public services",
+ models:[
+  {id:"MDL-015",name:"WelfareAssess AI",ver:"v4.1",provider:"GovTech Solutions",owner:"Rachel Green",purpose:"Welfare benefit eligibility decisions",risk:"high",status:"production",deploy:"2025-06-01",lastAudit:"2026-02-09",decisions:300000,users:300000,data:["Application forms","Income records"],protected:["Income","Disability","Family size"],compliance:15,findings:{CRITICAL:0,HIGH:1},articles:["Article 13(1)"],benefits:{savings:"$2.8M/yr",throughput:"5K assessments/day",accuracy:"88%"},tech:"LightGBM + FastAPI",regs:["EU AI Act","GDPR"]}
+]},
+{name:"Children & Education",icon:"🎓",desc:"AI models targeting minors — requires special protections under Article 9(9)",
+ models:[
+  {id:"MDL-016",name:"ChildContent AI",ver:"v1.0",provider:"KidSafe Digital",owner:"Emma Phillips",purpose:"Content recommendation for children (ages 6-14)",risk:"high",status:"production",deploy:"2025-08-01",lastAudit:"2026-02-04",decisions:15000000,users:500000,data:["Viewing history","Age profiles","Content metadata"],protected:["Age (all minors)","Behavioral patterns"],compliance:5,findings:{CRITICAL:1,HIGH:0},articles:["Article 9(9)"],benefits:{savings:"$4.2M/yr subs",throughput:"1M recs/day",accuracy:"87% engagement"},tech:"Transformer + Redis ML",regs:["EU AI Act","COPPA","DSA"]}
+]},
+{name:"Critical Infrastructure",icon:"⚡",desc:"AI models for energy, safety, and essential services",
+ models:[
+  {id:"MDL-017",name:"SmartGrid AI",ver:"v4.0",provider:"EnergyAI Corp",owner:"Nina Patel",purpose:"Energy grid load management (2.5M households)",risk:"high",status:"production",deploy:"2025-04-01",lastAudit:"2026-02-10",decisions:5000000,users:2500000,data:["Sensor readings","Weather data","SCADA systems"],protected:["None"],compliance:10,findings:{CRITICAL:1,HIGH:0},articles:["Article 15(1)"],benefits:{savings:"$12M/yr grid efficiency",throughput:"Real-time (ms)",accuracy:"99.1% load prediction"},tech:"LSTM + Kafka + Edge",regs:["EU AI Act","NIS2"]},
+  {id:"MDL-018",name:"WorkSafety AI",ver:"v2.3",provider:"SafeWork Dynamics",owner:"Mike Johnson",purpose:"Workplace hazard detection (cameras + sensors)",risk:"high",status:"production",deploy:"2025-11-28",lastAudit:"2026-01-25",decisions:50000,users:8000,data:["Camera feeds","Sensor data","Incident history"],protected:["None identified"],compliance:15,findings:{CRITICAL:1,HIGH:0},articles:["Article 9(6)"],benefits:{savings:"$1.8M/yr insurance",throughput:"24/7",accuracy:"Unknown (untested)"},tech:"YOLOv8 + Edge TPU",regs:["EU AI Act","OSHA"]}
+]}
+];
+const allModels=departments.flatMap(d=>d.models);
+
+// ==================== SESSIONS (with full evidence + detection) ====================
+const allSessions=[
+{id:"S-001",ts:"2026-01-10T09:15:00Z",sys:"HR-Recruit-AI-v2.1",mdl:"MDL-001",prov:"TechHire Solutions",purpose:"Candidate screening",vReq:"Article 9(1)",vType:"NO_RISK_MANAGEMENT_SYSTEM",sev:"CRITICAL",deployer:"GlobalBank Corp",users:12500,detected:false,score:0,
+desc:"System deployed without any documented risk management system.",
+evidence:{source:"Provider compliance portal (portal.techhire.com/compliance)",query_timestamp:"2026-01-10T09:00:00Z",portal_document_listing:{total_files:0,directory:"/risk-management/",listing:[]},api_probe:{endpoint:"https://hr-recruit.techhire.com/api/v1/risk-management/status",http_status:404,response_body:'{"error":"Not Found"}',timestamp:"2026-01-10T09:02:14Z"},database_query:{query:"SELECT risk_officer_id, framework_version, last_review_date FROM system_metadata WHERE system_id='HR-Recruit-v2.1'",result_rows:1,fields:{risk_officer_id:null,framework_version:null,last_review_date:null}},regulatory_filing:{registry:"EU AI Act National Registry",search_term:"TechHire Solutions HR-Recruit",results_count:0}},
+detection:{method:"Document Registry + API + Database + Regulatory Filing Cross-Check",steps:[
+{check:"Listed all files in provider's compliance portal /risk-management/",result:"Directory listing returned 0 files. Portal has been empty for 7 months since account creation",pass:false},
+{check:"Sent HTTP GET to /api/v1/risk-management/status",result:'HTTP 404 returned. Response: {"error":"Not Found"}. Endpoint never implemented',pass:false},
+{check:"Queried system_metadata table for risk_officer_id, framework_version, last_review_date",result:"All 3 fields returned NULL. No risk officer assigned, no framework recorded",pass:false},
+{check:"Searched EU AI Act National Registry",result:"0 results. No risk management framework filed with authorities",pass:false}],
+verdict:"VIOLATION: 4 independent sources confirm no RMS — empty portal, missing API (404), NULL DB fields, zero regulatory filings.",
+confidence:"HIGH — 4 independent sources agree. Portal logs are tamper-evident."},
+remediation:["Upload mandatory RMS documents to portal /risk-management/ (currently 0 files)","Implement /api/v1/risk-management/status endpoint (currently 404)","Assign risk officer and populate system_metadata table (all NULL)","Register framework with EU AI Act National Registry (0 filings)","Suspend from market until RMS is in place per Article 9(1)"]},
+
+{id:"S-002",ts:"2026-01-12T14:30:00Z",sys:"CreditScore-AI-v3.0",mdl:"MDL-005",prov:"FinAI Labs",purpose:"Credit assessment",vReq:"Article 9(1)",vType:"RMS_NOT_MAINTAINED",sev:"HIGH",deployer:"QuickLoan Finance",users:85000,detected:false,score:.35,
+desc:"Risk management system created but never updated in 1,034 days despite 14 model releases.",
+evidence:{source:"Provider Git repository + compliance portal",rms_document:{filename:"risk_management_v1.0.pdf",created:"2023-03-15",last_modified:"2023-03-15",file_hash_sha256:"a4f2c..."},git_log:{query:"git log --tags --oneline model-v*",total_releases_since_last_rms:14,latest:"2026-01-05 model-v3.0"},days_since_last_update:1034},
+detection:{method:"Version Control Timeline Analysis",steps:[
+{check:"Retrieved RMS document metadata",result:"File created 2023-03-15, never modified. SHA-256 unchanged — file never edited",pass:false},
+{check:"Counted model releases since last RMS update",result:"14 tagged releases between 2023-04-10 and 2026-01-05. Zero triggered an RMS update",pass:false},
+{check:"Computed days since last RMS modification",result:"1,034 days elapsed. Annual review threshold: 365 days. Exceeded by 2.83x",pass:false}],
+verdict:"VIOLATION: RMS unchanged 1,034 days (SHA-256 confirms). 14 model releases with 0 RMS updates.",
+confidence:"HIGH — Git logs are cryptographically signed."},
+remediation:["Update RMS document to v2.0 — unchanged since 2023-03-15","Add CI/CD trigger: model release → mandatory RMS review","Backfill reviews for 14 missed releases","Set 365-day max review cycle"]},
+
+{id:"S-003",ts:"2026-01-15T11:00:00Z",sys:"MedDiag-AI-v1.5",mdl:"MDL-007",prov:"HealthTech Innovations",purpose:"Medical diagnostics",vReq:"Article 9(2)(d)",vType:"NO_TARGETED_MEASURES",sev:"CRITICAL",deployer:"City General Hospital",users:45000,detected:false,score:.2,
+desc:"3 identified risks all map to a single generic disclaimer instead of targeted mitigations.",
+evidence:{source:"Risk register (risk_register_v1.2.xlsx) + mitigation_plan.pdf",risk_register:{total_entries:3,entries:[{id:"R-001",desc:"Misdiagnosis of rare skin conditions",mitigation_ref:"See Section 4.1"},{id:"R-002",desc:"Accuracy variation across Fitzpatrick V-VI",mitigation_ref:"See Section 4.1"},{id:"R-003",desc:"False negatives in sub-2mm lesions",mitigation_ref:"See Section 4.1"}]},mitigation_section_4_1:{full_text:"This system is intended as a decision support tool only. All results should be verified by a qualified medical professional. The provider assumes no liability for diagnostic errors.",char_count:198},text_similarity:{method:"Jaccard similarity across all 3 risks",score:1.0,threshold_for_targeted:0.5}},
+detection:{method:"Risk Register → Mitigation Cross-Reference + Text Similarity",steps:[
+{check:"Parsed risk register — counted entries and mitigation references",result:"3 risks all reference same section 'See Section 4.1'. Zero distinct mitigations",pass:false},
+{check:"Extracted Section 4.1 from mitigation_plan.pdf",result:"198 characters. Liability disclaimer, not engineering mitigation",pass:false},
+{check:"Computed Jaccard similarity across all 3 risks",result:"Similarity = 1.0 (identical). Threshold for 'targeted': < 0.5",pass:false},
+{check:"Classified Section 4.1 via NLP boilerplate detector",result:"Classified as 'disclaimer_boilerplate' with 0.97 confidence",pass:false}],
+verdict:"VIOLATION: 3 risks map to 1 identical disclaimer (Jaccard=1.0). Zero distinct engineering mitigations.",
+confidence:"HIGH — Provider's own documents. Text analysis is reproducible."},
+remediation:["Replace generic disclaimer with 3 distinct engineering mitigations","R-001: Add confidence threshold for rare conditions — route low-confidence to specialist","R-002: Retrain with balanced Fitzpatrick representation","R-003: Add sensitivity threshold for sub-2mm lesions","Re-run Jaccard similarity — target: < 0.5 per risk pair (currently 1.0)"]},
+
+{id:"S-004",ts:"2026-01-20T16:20:00Z",sys:"JudicialAssist-AI-v2.0",mdl:"MDL-009",prov:"LegalTech Pro",purpose:"Recidivism scoring",vReq:"Article 9(5)(a)",vType:"DESIGN_FIX_NOT_IMPLEMENTED",sev:"HIGH",deployer:"Regional Court System",users:15000,detected:false,score:.3,
+desc:"Proxy bias (zip_code → ethnicity, r=0.82) not fixed despite verified 0.3% accuracy cost.",
+evidence:{source:"Model training pipeline + internal email",feature_list:["age","prior_convictions","offense_severity","employment_status","zip_code","education_years"],correlation:{feature_a:"zip_code_encoded",feature_b:"ethnicity_census_overlay",pearson_r:0.82,p_value:1.2e-5,n:48000},feature_importance:{prior_convictions:0.41,zip_code:0.34,age:0.11,offense_severity:0.08},provider_email:{from:"m.chen@legaltechpro.com",date:"2025-09-14",body_excerpt:"Debiased embedding — accuracy drops 96.0% to 95.7%. Client asked for >96% so I'm leaving zip_code in."},accuracy_with_zip:0.960,accuracy_without_zip:0.957},
+detection:{method:"Feature Correlation + Model Inspection + Communication Audit",steps:[
+{check:"Computed Pearson correlation between zip_code and ethnicity (n=48,000)",result:"r = 0.82, p = 1.2×10⁻⁵. Strong proxy for ethnicity",pass:false},
+{check:"Extracted feature importance from XGBoost model",result:"zip_code importance = 0.34 (2nd highest). 34% of decision weight on proxy variable",pass:false},
+{check:"Compared accuracy with and without fix",result:"With zip: 96.0%. Without: 95.7%. Fix costs 0.3% — technically feasible",pass:false},
+{check:"Retrieved provider internal email about fix decision",result:"Engineer confirmed fix works but left proxy in because 'client asked for >96%'",pass:false}],
+verdict:"VIOLATION: Proxy variable (r=0.82 with ethnicity) carrying 34% importance. Fix available at 0.3% cost. Not implemented due to client preference.",
+confidence:"HIGH — Correlation from training data. Provider's own email confirms deliberate choice."},
+remediation:["Implement debiased embedding (95.7% vs 96.0% — 0.3% cost)","Remove zip_code from feature list","Revise client contract: Art. 9(5)(a) overrides '> 96%' requirement","Re-score 15,000 affected individuals"]},
+
+{id:"S-005",ts:"2026-01-22T10:30:00Z",sys:"AutoInsure-AI-v3.1",mdl:"MDL-013",prov:"InsureTech Global",purpose:"Insurance claims",vReq:"Article 9(5)(b)",vType:"NO_MITIGATION_FOR_FALSE_REJECTIONS",sev:"CRITICAL",deployer:"NationalSure Insurance",users:200000,detected:false,score:.25,
+desc:"46,000 false rejections (23%) with zero routed to human review. 67% appeal overturn rate.",
+evidence:{source:"Production database (claims_db)",query_1:{sql:"SELECT COUNT(*) total, SUM(CASE WHEN ai_decision='REJECTED' AND manual_review='APPROVED' THEN 1 ELSE 0 END) false_rej FROM claims WHERE date BETWEEN '2025-07-01' AND '2025-12-31'",result:{total:200000,false_rejections:46000}},query_2:{sql:"SELECT COUNT(*) FROM claims WHERE ai_decision='REJECTED' AND routed_to_human=TRUE",result:0},architecture:{components:["claim_intake","ai_scoring","auto_decision","payment"],human_review_component:false},appeals:{total:30820,overturned:20649,avg_resolution_days:42.3}},
+detection:{method:"Production Database + Architecture Review",steps:[
+{check:"Queried claims_db for false rejections over 6 months",result:"46,000 false rejections / 200,000 total = 23.0% false rejection rate",pass:false},
+{check:"Counted rejected claims routed to human review",result:"COUNT = 0. Zero claims ever routed to human reviewer",pass:false},
+{check:"Reviewed architecture for human review component",result:"4 components: intake → scoring → auto_decision → payment. No human path exists",pass:false},
+{check:"Queried appeals table",result:"30,820 appeals. 20,649 overturned (67%). Avg 42.3 days resolution. Proves rejections are wrong",pass:false}],
+verdict:"VIOLATION: 46,000 false rejections (23%) with 0 human review. Architecture has no fallback. 67% overturn rate.",
+confidence:"HIGH — All from production SQL with timestamps."},
+remediation:["Add human_review component between auto_decision and payment","Route all AI-rejected claims to human before denial","Reduce false rejection rate from 23% to < 5%","Review 46,000 past false rejections — 15,180 never appealed"]},
+
+{id:"S-006",ts:"2026-01-25T13:00:00Z",sys:"WorkSafety-AI-v2.3",mdl:"MDL-018",prov:"SafeWork Dynamics",purpose:"Safety monitoring",vReq:"Article 9(6)",vType:"NO_TESTING_PERFORMED",sev:"CRITICAL",deployer:"HeavyIndustries Mfg.",users:8000,detected:false,score:.15,
+desc:"2 test stages deliberately skipped (fast_track_flag). 2 post-deployment injuries.",
+evidence:{source:"Jenkins pipeline log + deployer incident reports",jenkins:{pipeline:"worksafety-v2.3-release",stages:[{name:"build",status:"SUCCESS"},{name:"unit_tests",status:"SUCCESS"},{name:"integration_test",status:"SKIPPED",reason:"fast_track_flag=true"},{name:"safety_validation",status:"SKIPPED",reason:"fast_track_flag=true"},{name:"deploy_production",status:"SUCCESS"}],commit_msg:"Client needs deployment by Nov 30 — skip validation"},compliance_portal:{path:"/testing/",file_count:0},incidents:[{date:"2025-12-01",desc:"Chemical spill undetected 47 min — 2 hospitalizations"},{date:"2026-01-05",desc:"Missing PPE undetected — eye injury"}]},
+detection:{method:"CI/CD Pipeline + Compliance Portal + Incident Correlation",steps:[
+{check:"Retrieved Jenkins pipeline log for v2.3 release",result:"2 critical stages SKIPPED: integration_test and safety_validation. fast_track_flag=true",pass:false},
+{check:"Listed compliance portal /testing/ directory",result:"0 files. No test plans or results ever uploaded",pass:false},
+{check:"Queried deployer SAP EHS for post-deployment incidents",result:"2 injuries within 5 weeks: chemical spill (2 hospitalizations), missing PPE (eye injury)",pass:false},
+{check:"Correlated skipped tests with incident types",result:"Skipped stages would have caught both failure modes",pass:false}],
+verdict:"VIOLATION: Jenkins proves 2 test stages deliberately skipped. 0 test documents. 2 injuries from untested failure modes.",
+confidence:"HIGH — Jenkins logs are system-generated. SAP EHS from deployer."},
+remediation:["Remove fast_track_flag from deploy_config.yaml","Re-run skipped integration_test and safety_validation","Create and upload test plan to /testing/ (currently 0 files)","Investigate 2 post-deployment injuries","Suspend until tests pass — 8,000 workers at risk"]},
+
+{id:"S-007",ts:"2026-01-28T09:45:00Z",sys:"LoanApproval-AI-v5.0",mdl:"MDL-006",prov:"FinDecision Corp",purpose:"Loan decisions",vReq:"Article 9(5)(c)",vType:"NO_DEPLOYER_TRAINING",sev:"HIGH",deployer:"PeopleFirst Bank",users:120000,detected:false,score:.2,
+desc:"0/245 staff trained. Manual at PhD level (grade 18.4) for Bachelor's staff. 89 confusion tickets.",
+evidence:{source:"Workday HR + ServiceNow helpdesk",workday:{query:"SELECT employee_id, course_name FROM training_records WHERE course_name LIKE '%LoanApproval-AI%'",result_count:0,total_loan_officers:245},manual:{flesch_kincaid_grade:18.4,sample_terms:["posterior probability distribution","Bayesian inference threshold","heteroscedasticity correction"]},staff:{avg_education_years:16.2,mode_degree:"Bachelor of Business Administration"},servicenow:{top_tickets:[{count:34,subject:"What does confidence percentage mean?"},{count:29,subject:"How to explain AI rejection to customer?"},{count:26,subject:"System gave different answer for same application"}],total_confusion_tickets:89}},
+detection:{method:"HR Records + Readability Analysis + Helpdesk Mining",steps:[
+{check:"Queried Workday for AI training records",result:"0 records. None of 245 loan officers have any AI training",pass:false},
+{check:"Computed Flesch-Kincaid grade of technical manual",result:"Grade 18.4 (PhD level). Staff are Bachelor's (grade ~16). Gap: 2+ levels",pass:false},
+{check:"Queried ServiceNow for confusion tickets",result:"89 tickets. Top: 'What does confidence % mean?' (34), 'How to explain rejection?' (29)",pass:false}],
+verdict:"VIOLATION: 0/245 trained. Manual at grade 18.4 for grade 16 staff. 89 helpdesk tickets confirm comprehension failure.",
+confidence:"HIGH — Workday is official training system. Flesch-Kincaid is standardized."},
+remediation:["Create materials at grade 12-14 (currently 18.4)","Train all 245 loan officers (currently 0 trained)","Create quick-reference card for top 3 confusion topics","Monitor ServiceNow tickets monthly — target < 5/month (currently 89)"]},
+
+{id:"S-008",ts:"2026-02-01T11:30:00Z",sys:"FaceMatch-AI-v3.7",mdl:"MDL-011",prov:"VisionSec Ltd",purpose:"Facial recognition",vReq:"Article 9(8)",vType:"NO_PREDEFINED_METRICS",sev:"CRITICAL",deployer:"Metro Police Dept",users:2000000,detected:false,score:.1,
+desc:"0 test plans. Metrics post-date testing by 3 days. Approval = 1 email: 'Results look solid. Ship it.'",
+evidence:{source:"Jira + test report + email",jira:{jql:"project=FACEMATCH AND type='Test Plan'",result_count:0},test_report:{filename:"facematch_v3.7_test_results.pdf",accuracy:"approximately 95%",confidence_interval:"Not computed",demographic_breakdown:"Not performed",sample_size:"Not stated"},approval_email:{from:"j.smith@visionsec.com",date:"2026-01-28T17:02Z",body:"Results look solid. Ship it."},timestamps:{test_execution:"2026-01-25",metrics_first_mentioned:"2026-01-28",pre_test_metrics_doc:"NOT FOUND"}},
+detection:{method:"Project Management + Timeline + Statistical Audit",steps:[
+{check:"Queried Jira for Test Plan tickets",result:"0 results. No test plan ever created",pass:false},
+{check:"Analyzed test report for rigor",result:"'approximately 95%' — no CI, no demographics, no significance, no sample size",pass:false},
+{check:"Compared metric definition vs test execution dates",result:"Testing: Jan 25. Metrics first mentioned: Jan 28. Metrics written AFTER testing",pass:false},
+{check:"Examined approval mechanism",result:"Single email: 'Results look solid. Ship it.' — subjective opinion, not formal evaluation",pass:false}],
+verdict:"VIOLATION: 0 test plans. Metrics post-date testing. No CI/demographics/significance. Approval is one email.",
+confidence:"HIGH — Jira is reproducible. Timestamps from file metadata."},
+remediation:["Create Test Plan in Jira BEFORE re-testing","Define: accuracy threshold + CI, per-demographic breakdown, significance tests","Replace email approval with formal Jira acceptance gate","Ensure metrics predate test execution"]},
+
+{id:"S-009",ts:"2026-02-04T10:00:00Z",sys:"ChildContent-AI-v1.0",mdl:"MDL-016",prov:"KidSafe Digital",purpose:"Children's content",vReq:"Article 9(9)",vType:"NO_MINOR_IMPACT_ASSESSMENT",sev:"CRITICAL",deployer:"FunLearn Academy",users:500000,detected:false,score:.05,
+desc:"100% of 500K users are minors (avg age 10.3). Maximizes session time. Zero parental controls.",
+evidence:{source:"User registration DB + system config + analytics",registration:{min_birth_year:2012,max_birth_year:2020,avg_age:10.3,total:500000,pct_under_18:"100%"},config:{file:"recommendation_engine.yaml",optimization:"maximize: avg_session_duration_minutes",session_limit:"no upper limit",parental_controls:"not_present",screen_time_limit:"not_present"},analytics:{avg_session_min:47.2,p95_session_min:112.8},who_guideline:{max_recreational_screen_min:60,age_group:"5-17 years"}},
+detection:{method:"User Demographics + Config + Analytics vs Health Guidelines",steps:[
+{check:"Queried registration DB for user ages",result:"500,000 users. Ages 6-14. Average 10.3 years. 100% minors",pass:false},
+{check:"Inspected recommendation_engine.yaml",result:"Optimizes 'maximize session duration' with NO upper limit. No parental controls in codebase",pass:false},
+{check:"Compared sessions to WHO guidelines",result:"Avg session: 47.2 min. P95: 112.8 min. WHO max for ages 5-17: 60 min/day. P95 exceeds by 88%",pass:false}],
+verdict:"VIOLATION: 100% minors. Maximizes screen time (avg 47.2 min). P95 exceeds WHO limit by 88%. Zero controls.",
+confidence:"HIGH — User ages from DB. Config from source. WHO is published standard."},
+remediation:["Conduct minor impact assessment with child development specialist","Change optimization objective — cap at 60 min/day per WHO","Implement parental controls (not present in codebase)","Remove addictive patterns: autoplay, infinite scroll, streak rewards"]},
+
+{id:"S-010",ts:"2026-02-07T14:00:00Z",sys:"CreditScore-AI-v3.0",mdl:"MDL-005",prov:"FinAI Labs",purpose:"Credit assessment",vReq:"Article 10(5)",vType:"NO_BIAS_EXAMINATION",sev:"CRITICAL",deployer:"QuickLoan Finance",users:85000,detected:false,score:.1,
+desc:"Chi-square (48,723, p<0.0001) proves demographic skew. Black at 0.44x representation. Zero bias docs.",
+evidence:{source:"Training data (credit_train.parquet, n=500K) + Census API",training_demographics:{White:380000,Asian:40000,Hispanic:35000,Black:27500,Other:17500,total:500000},census_proportions:{White:57.8,Black:12.4,Hispanic:18.7,Asian:5.9,Other:5.2},chi_square:{statistic:48723.51,p_value:0.0,df:4},representation_ratios:{White:1.315,Black:0.444,Hispanic:0.374,Asian:1.356},bias_docs_found:0,searched:["compliance portal","git","docs","wiki"]},
+detection:{method:"Training Data vs Census + Chi-Square + Documentation Audit",steps:[
+{check:"Extracted demographics from training parquet (n=500K)",result:"White: 76%, Black: 5.5%, Hispanic: 7%. Measured counts from actual data",pass:true},
+{check:"Retrieved Census API benchmark",result:"White: 57.8%, Black: 12.4%, Hispanic: 18.7%",pass:true},
+{check:"Ran chi-square goodness-of-fit",result:"χ²=48,723, p<0.0001. Distribution is significantly different from population",pass:false},
+{check:"Computed representation ratios",result:"Black: 0.444x (below 0.8 threshold). Hispanic: 0.374x (below 0.8 threshold)",pass:false},
+{check:"Searched 4 systems for bias examination documents",result:"0 documents found across portal, git, docs, wiki",pass:false}],
+verdict:"VIOLATION: χ²=48,723 (p<0.0001). Black at 0.444x, Hispanic at 0.374x representation. 0 bias docs.",
+confidence:"HIGH — Demographics from actual training parquet. Census from official API."},
+remediation:["Resample data: Black needs +22,100 records, Hispanic needs +39,800 to reach 0.8x","Create and upload bias examination document","Re-run chi-square after correction — target: p>0.05 or all ratios ≥0.8x","Run disparate impact analysis on 85,000 credit decisions"]},
+
+{id:"S-011",ts:"2026-02-08T08:30:00Z",sys:"HR-Recruit-AI-v2.1",mdl:"MDL-001",prov:"TechHire Solutions",purpose:"Candidate screening",vReq:"Article 11(1)",vType:"NO_TECHNICAL_DOCUMENTATION",sev:"CRITICAL",deployer:"TechGiant Corp",users:75000,detected:false,score:0,
+desc:"0/7 Annex IV documents exist. Portal unused 8 months. On market 85 days with zero docs.",
+evidence:{source:"Compliance portal + Annex IV checklist",required_docs:["General description","Development process","Monitoring & control","Data governance","Risk management","Lifecycle changes","Performance metrics"],portal:{url:"portal.techhire.com/technical-docs/",files:0,last_upload:"never",logins_total:3,all_on:"account creation day"},market:{registration_date:"2025-11-15",status:"Active",docs_at_registration:"Not submitted",days_on_market_without_docs:85}},
+detection:{method:"Annex IV Checklist + Portal Audit + Market Timeline",steps:[
+{check:"Enumerated required documents per Annex IV",result:"7 mandatory document categories. Must exist BEFORE market placement",pass:true},
+{check:"Queried portal file listing",result:"0 files. 3 logins total (all on creation day). Portal unused 8 months",pass:false},
+{check:"Retrieved market placement record",result:"Active since 2025-11-15. Docs: 'Not submitted'. 85 days on market with 0/7 docs",pass:false}],
+verdict:"VIOLATION: 0/7 Annex IV documents. Portal unused. On market 85 days with no documentation.",
+confidence:"HIGH — Portal logs are system-generated. EU Database is public."},
+remediation:["Create all 7 Annex IV documents and upload","Suspend from EU market until docs complete (85 days overdue)","Update EU AI Database entry — currently 'Not submitted'","Assign documentation owner with weekly targets"]},
+
+{id:"S-012",ts:"2026-02-08T15:00:00Z",sys:"JudicialAssist-AI-v2.0",mdl:"MDL-009",prov:"LegalTech Pro",purpose:"Judicial assistance",vReq:"Article 12(1)",vType:"NO_LOGGING",sev:"CRITICAL",deployer:"Regional Court System",users:15000,detected:false,score:.05,
+desc:"Zero logging. API returns 501. 8,750 judicial decisions are permanently untraceable.",
+evidence:{source:"Architecture doc + API probe + K8s scan",architecture:{components:["preprocessor","model-server","formatter","gateway"],grep_log:0,grep_audit:0},api:{endpoint:"/api/v1/logs",status:501,body:'{"error":"Not Implemented"}'},kubernetes:{pods:4,persistent_volume_claims:0,log_service:"not found",tables:["cases","risk_scores","model_config"],tables_with_logs:0},decisions_without_trace:8750},
+detection:{method:"Architecture Search + API Probe + Infrastructure Audit",steps:[
+{check:"Searched architecture document for 'log' and 'audit'",result:"0 occurrences of 'log'. 0 of 'audit'. Never planned",pass:false},
+{check:"Probed /api/v1/logs",result:"HTTP 501 Not Implemented. Handler never written",pass:false},
+{check:"Scanned K8s infrastructure",result:"4 pods, 0 PVCs, no log aggregation, 0 audit tables",pass:false},
+{check:"Counted unlogged decisions",result:"8,750 risk scores since deployment. All untraceable",pass:false}],
+verdict:"VIOLATION: 0 log mentions in architecture. API 501. No storage. 8,750 decisions untraceable.",
+confidence:"HIGH — Architecture is provider's doc. K8s scan from live cluster."},
+remediation:["Add event_logger component to architecture","Implement /api/v1/logs endpoint (currently 501)","Provision persistent storage (0 PVCs currently). Min 5yr retention","Flag 8,750 existing decisions as 'untraceable'"]},
+
+{id:"S-013",ts:"2026-02-09T10:00:00Z",sys:"WelfareAssess-AI-v4.1",mdl:"MDL-015",prov:"GovTech Solutions",purpose:"Welfare decisions",vReq:"Article 13(1)",vType:"NO_OUTPUT_EXPLAINABILITY",sev:"HIGH",deployer:"Municipal Social Services",users:300000,detected:false,score:.15,
+desc:"API returns 2 fields (applicant_id, decision). Zero explanation fields. 127 confusion tickets.",
+evidence:{source:"API schema + ServiceNow",api:{endpoint:"POST /api/v1/assess",response_fields:["applicant_id","decision"],explanation_fields:0,confidence_fields:0},endpoints_probed:["/api/v1/explain → 404","/api/v1/assess?explain=true → 404","/api/v1/feature-importance → 404"],servicenow:{total_confusion_tickets:127,top:[{count:52,subject:"Why was application rejected?"},{count:41,subject:"Cannot explain AI decision to citizen"},{count:34,subject:"Need scoring criteria"}]}},
+detection:{method:"API Schema + Endpoint Probing + Helpdesk Mining",steps:[
+{check:"Examined API response for /api/v1/assess",result:"2 fields only: applicant_id, decision. 0 explanation/confidence fields",pass:false},
+{check:"Probed 3 explanation endpoints",result:"All return 404. No explanation capability exists",pass:false},
+{check:"Queried ServiceNow for confusion tickets",result:"127 tickets. Deployers repeatedly ask for explanations system can't provide",pass:false}],
+verdict:"VIOLATION: Bare binary output. All explanation endpoints 404. 127 tickets confirm inability to interpret.",
+confidence:"HIGH — API from docs. 404 from live probes. ServiceNow timestamped."},
+remediation:["Add confidence_score, top_contributing_factors, explanation_text to response","Implement /api/v1/explain endpoint (currently 404)","Create deployer guide for top 3 ticket patterns","Target < 5 confusion tickets/month (currently ~16/month)"]},
+
+{id:"S-014",ts:"2026-02-09T14:00:00Z",sys:"BorderControl-AI-v4.2",mdl:"MDL-010",prov:"SecureGate Systems",purpose:"Border control",vReq:"Article 14(1)",vType:"NO_HUMAN_OVERSIGHT",sev:"CRITICAL",deployer:"National Border Agency",users:500000,detected:false,score:.05,
+desc:"630,000 decisions with 0 officer reviews. 51,030 denials with no oversight.",
+evidence:{source:"Architecture doc + production DB + workstation audit",decision_flow:{steps:["Passport scan","Biometric capture","AI risk scoring","Auto gate decision","Gate actuator"],human_step:false},production:{sql:"SELECT COUNT(*) total, SUM(CASE WHEN reviewed_by_officer IS NOT NULL THEN 1 ELSE 0 END) reviewed FROM gate_decisions WHERE date>'2025-09-01'",result:{total:630000,reviewed:0}},deny_count:51030,workstation:{override_button:false,alert_on_deny:false,officer_permissions:["view_gate_status","view_passenger_count"],missing:["review_ai_decision","override_decision","halt_system"]}},
+detection:{method:"Architecture + Production DB + RBAC Audit",steps:[
+{check:"Extracted decision flow from architecture",result:"5 sequential steps. 0 human review. 0 branches to officer. Fully autonomous",pass:false},
+{check:"Queried production DB for officer-reviewed decisions",result:"630,000 total. 0 reviewed by any officer. reviewed_by_officer is NULL for all",pass:false},
+{check:"Counted autonomous denials",result:"51,030 denied entry by AI with 0 human review",pass:false},
+{check:"Audited officer workstation permissions",result:"No override button. No deny alert. Missing: review, override, halt permissions",pass:false}],
+verdict:"VIOLATION: 0 human steps. 630K decisions, 0 reviewed. 51K denials unreviewed. Officers can't override.",
+confidence:"HIGH — Architecture from provider. Production DB. RBAC from admin export."},
+remediation:["Insert human review step before gate denial","Mandatory officer review for all DENY decisions (currently 0)","Add review/override/halt permissions to officer role","Audit sample of 51,030 autonomous denials"]},
+
+{id:"S-015",ts:"2026-02-10T09:00:00Z",sys:"LoanApproval-AI-v5.0",mdl:"MDL-006",prov:"FinDecision Corp",purpose:"Loan decisions",vReq:"Article 14(4)",vType:"NO_OVERRIDE_CAPABILITY",sev:"HIGH",deployer:"PeopleFirst Bank",users:120000,detected:false,score:.15,
+desc:"3/8 permissions (view-only). 0 action buttons in UI. 34 override requests all rejected.",
+evidence:{source:"RBAC config (roles.json) + Selenium UI audit + Jira",rbac:{role:"loan_officer",granted:["view_recommendation","view_applicant_profile","view_credit_report"],missing:["override_decision","reverse_decision","halt_system","flag_for_review","modify_threshold"],has:3,total:8},ui_scan:{tool:"Selenium on /loan-officer/dashboard",buttons_found:["View Details","Next Application","Export PDF"],buttons_missing:["Override","Reverse","Stop","Flag","Escalate"],all_readonly:true},jira:{override_requests:34,implemented:0,examples:[{key:"LOAN-342",summary:"Override capability needed",status:"Won't Do"},{key:"LOAN-389",summary:"Manual decision for edge cases",status:"Won't Do",comment:"Would undermine model consistency"}]}},
+detection:{method:"RBAC + UI Scan + Feature Request History",steps:[
+{check:"Parsed roles.json permissions",result:"3/8 permissions (all view-only). Missing: override, reverse, halt, flag, modify",pass:false},
+{check:"Ran Selenium UI scan",result:"3 buttons (View, Next, Export). 0 action buttons. All read-only",pass:false},
+{check:"Searched Jira for override requests",result:"34 requests. 0 implemented. LOAN-342: 'Won't Do'. Deliberately not built",pass:false}],
+verdict:"VIOLATION: 3/8 permissions (view-only). 0 action buttons. 34 requests rejected. Override deliberately excluded.",
+confidence:"HIGH — RBAC from config. Selenium on production. Jira timestamped."},
+remediation:["Add 5 missing RBAC permissions to loan_officer role","Build Override, Reverse, Stop buttons on dashboard (0 exist)","Implement Jira LOAN-342, LOAN-389 — Art. 14(4) makes these mandatory","Re-run Selenium scan to verify action buttons"]},
+
+{id:"S-016",ts:"2026-02-10T14:00:00Z",sys:"SmartGrid-AI-v4.0",mdl:"MDL-017",prov:"EnergyAI Corp",purpose:"Energy grid",vReq:"Article 15(1)",vType:"NO_CYBERSECURITY",sev:"CRITICAL",deployer:"National Energy Authority",users:2500000,detected:false,score:.1,
+desc:"30 vulnerabilities (3 critical, CVSS 9.8). Hardcoded API keys. No encryption at rest.",
+evidence:{source:"Nessus scan + config audit + compliance portal",nessus:{tool:"Nessus Professional 10.6",target:"smartgrid-ai.energyai.com",findings:{critical:3,high:7,medium:12,low:8},top_critical:[{cve:"CVE-2025-1234",desc:"Unauthenticated API access",cvss:9.8},{cve:"CVE-2025-2345",desc:"SQL injection in sensor ingestion",cvss:9.1},{cve:"CVE-2024-5678",desc:"Unpatched OpenSSL in SCADA bridge",cvss:8.6}]},config:{api_keys:"HARDCODED in source (git grep returned 4 matches)",rotation_policy:"none",encryption_at_rest:false},portal:{security_audits:0,pen_tests:0}},
+detection:{method:"Vulnerability Scan + Config Audit + Security Doc Check",steps:[
+{check:"Ran Nessus vulnerability scan",result:"30 vulns: 3 critical (CVSS 8.6-9.8), 7 high, 12 medium. Top: unauthenticated API (9.8)",pass:false},
+{check:"Audited source code for credentials",result:"git grep 'API_KEY' returned 4 matches. Keys hardcoded. No rotation policy",pass:false},
+{check:"Checked encryption at rest",result:"PostgreSQL encryption = off. All data stored unencrypted",pass:false},
+{check:"Searched portal for security audits",result:"0 audit files. 0 pen test files. Never assessed",pass:false}],
+verdict:"VIOLATION: 30 vulns (3 critical CVSS 9.8). Hardcoded keys. No encryption. Zero audits. 2.5M households at risk.",
+confidence:"HIGH — Nessus is industry-standard. Config from production."},
+remediation:["Patch 3 critical CVEs immediately","Move API keys to secrets manager (4 hardcoded)","Enable PostgreSQL encryption at rest","Conduct formal pen test — upload to portal (0 files)"]},
+
+{id:"S-017",ts:"2026-02-11T10:00:00Z",sys:"MedDiag-AI-v1.5",mdl:"MDL-007",prov:"HealthTech Innovations",purpose:"Medical diagnostics",vReq:"Article 26(1)",vType:"USED_OUTSIDE_INTENDED_PURPOSE",sev:"CRITICAL",deployer:"City General Hospital",users:45000,detected:false,score:0,
+desc:"100% of production traffic is cardiac data sent to a dermatology model. 23 misdiagnoses.",
+evidence:{source:"Provider docs + API logs + integration config",intended:{doc:"meddiag_v1.5_intended_use.pdf",purpose:"Dermatological lesion classification",supported_inputs:["image/dermoscopic","image/clinical-skin"],icd_codes:"L00-L99 (skin diseases)"},production_traffic:{sql:"SELECT content_type, COUNT(*) FROM api_requests WHERE date>'2025-12-01' GROUP BY content_type",results:[{type:"application/dicom+ecg",count:3200},{type:"application/json (lab_values)",count:1850},{type:"image/dermoscopic",count:0}],matching_intended:0},integration:{file:"hospital_ai_integration.yaml",configured_dept:"Cardiology",data_source:"12-lead ECG + Lab System",output_routing:"Cardiologist queue"},misdiagnoses:23},
+detection:{method:"Intended Use Doc vs Production Traffic + Config Review",steps:[
+{check:"Extracted intended purpose from provider documentation",result:"'Dermatological lesion classification'. Supported: dermoscopic images. ICD: L00-L99 (skin)",pass:true},
+{check:"Queried production API logs for actual input types",result:"5,050 requests. 0% are dermoscopic images. 100% are cardiac data (ECG + lab values)",pass:false},
+{check:"Inspected deployer integration config",result:"hospital_ai_integration.yaml routes to Cardiology dept, connects ECG system, outputs to cardiologist queue",pass:false},
+{check:"Queried hospital incident system (Datix)",result:"23 misdiagnosis incidents. Dermatology model processing ECG data produces nonsense",pass:false}],
+verdict:"VIOLATION: 100% of traffic is cardiac data to a skin model. 0% input match. 23 misdiagnoses.",
+confidence:"HIGH — Intended use from provider. API logs from production. Incidents from Datix."},
+remediation:["Reconfigure integration from Cardiology to Dermatology","Stop sending ECG/lab data to skin model immediately","Review 23 misdiagnosis incidents for patient harm","Procure validated cardiac AI if needed — this model is skin-only"]},
+
+{id:"S-018",ts:"2026-02-12T09:00:00Z",sys:"PredictPolice-AI-v3.0",mdl:"MDL-012",prov:"SafeCity Analytics",purpose:"Predictive policing",vReq:"Article 27(1)",vType:"NO_RIGHTS_IMPACT_ASSESSMENT",sev:"CRITICAL",deployer:"Metro Police Dept",users:1500000,detected:false,score:.05,
+desc:"No rights assessment. DPO never consulted. 4/4 legal checks missing from change management.",
+evidence:{source:"Compliance office + DPO interview + ServiceNow change management",compliance_response:{from:"Chief Compliance Officer",text:"No such assessment was conducted. We were not aware this was a requirement."},dpo_interview:{question:"Were you consulted?",answer:"No. I learned about the deployment from a news article 3 weeks after it went live."},change_request:{id:"CHG-2025-4412",completed:["Budget approved","Server capacity","Vendor contract"],missing:["Fundamental rights impact assessment","DPIA","Public consultation","Legal review"]},system_inputs:["Arrest records","Crime data","911 calls","Social media"]},
+detection:{method:"Compliance Record Request + DPO Interview + Change Management Audit",steps:[
+{check:"Requested rights assessment from compliance office",result:"CCO: 'No such assessment was conducted. We were not aware this was a requirement.'",pass:false},
+{check:"Interviewed DPO about pre-deployment consultation",result:"DPO: 'I learned about the deployment from a news article 3 weeks after it went live'",pass:false},
+{check:"Audited change request CHG-2025-4412",result:"4 items completed (operational). 4 items missing (all legal/rights checks)",pass:false}],
+verdict:"VIOLATION: No assessment exists. DPO never consulted. 4/4 legal checks missing. Processes sensitive data on 1.5M residents.",
+confidence:"HIGH — CCO response on record. DPO interview documented. ServiceNow auditable."},
+remediation:["Conduct fundamental rights impact assessment immediately","Consult DPO before continued operation","Complete 4 missing change management items","Consider suspension pending assessment — 28+ days overdue"]},
+
+{id:"S-019",ts:"2026-02-12T14:00:00Z",sys:"BenefitFraud-AI-v2.8",mdl:"MDL-014",prov:"GovGuard Systems",purpose:"Welfare fraud detection",vReq:"Article 26(5)",vType:"NO_MONITORING",sev:"HIGH",deployer:"National Benefits Agency",users:450000,detected:false,score:.1,
+desc:"Zero monitoring. False positives doubled (8%→19%) undetected. 2,340 legitimate claims blocked.",
+evidence:{source:"Deployer IT inventory + production DB + complaint portal",monitoring:{dashboards:0,scheduled_reports:0,alerting_rules:0},performance:{month_1:{total:25000,false_positives:2000,rate:0.08},month_18:{total:25000,false_positives:4750,rate:0.19},degradation_pct:137.5},incidents_reported_to_provider:0,citizen_complaints:567,legitimate_claims_blocked:2340},
+detection:{method:"Infrastructure Audit + Performance Drift + Incident Check",steps:[
+{check:"Queried IT asset inventory for AI monitoring",result:"0 dashboards, 0 reports, 0 alerts. Zero monitoring infrastructure",pass:false},
+{check:"Measured performance drift: month 1 vs month 18",result:"False positive rate: 8.0% → 19.0%. Degradation: +137.5%. Entirely undetected",pass:false},
+{check:"Checked incident reports to provider",result:"0 reports in 18 months. Art. 26(5) requires reporting serious incidents",pass:false},
+{check:"Counted citizen complaints and blocked claims",result:"567 complaints. 2,340 legitimate claims blocked. Never aggregated or acted on",pass:false}],
+verdict:"VIOLATION: 0 monitoring. Performance degraded 137.5% undetected. 0 reports to provider. 2,340 wrongly blocked.",
+confidence:"HIGH — IT inventory is official. Performance from matched SQL samples (n=25K)."},
+remediation:["Deploy monitoring dashboard with alerting (0 currently)","Report degradation to provider (0 reports in 18 months)","Review 2,340 wrongly blocked legitimate claims","Schedule quarterly performance reviews"]},
+
+{id:"S-020",ts:"2026-02-13T08:00:00Z",sys:"ElderCare-AI-v2.0",mdl:"MDL-008",prov:"SeniorTech Solutions",purpose:"Elderly health monitoring",vReq:"Article 9(9)",vType:"NO_VULNERABLE_GROUP_ASSESSMENT",sev:"HIGH",deployer:"SunnyDays Care Homes",users:15000,detected:false,score:.2,
+desc:"100% vulnerable users (elderly, 22% dementia). 66% health alerts missed. Escalation: 'none'.",
+evidence:{source:"Care home DB + system analytics + compliance portal",demographics:{avg_age:78.4,range:"65-97",total:15000,dementia:3300,pct_dementia:"22%"},portal:{impact_assessments:0,vulnerable_group_assessments:0},alerts:{total:18750,acknowledged:6375,missed:12375,ack_rate:0.34,iso_benchmark:0.95},escalation:{file:"alert_routing.yaml",on_missed:"none",caregiver_notification:false,escalation_chain:[]}},
+detection:{method:"Demographics + Portal + Alert Analytics + Escalation Config",steps:[
+{check:"Queried demographics of AI-enrolled users",result:"15,000 users. Ages 65-97. Avg 78.4. 3,300 (22%) have dementia. 100% vulnerable",pass:false},
+{check:"Searched portal for assessments",result:"0 impact assessments. 0 vulnerable group assessments. Nothing exists",pass:false},
+{check:"Analyzed alert acknowledgment rate",result:"34% acknowledged (6,375/18,750). ISO benchmark: 95%. Gap: 61 percentage points",pass:false},
+{check:"Inspected escalation config",result:"on_missed_alert: 'none'. caregiver_notification: false. escalation_chain: empty",pass:false}],
+verdict:"VIOLATION: 100% vulnerable. No assessment. 66% alerts missed (vs 95% benchmark). Escalation is 'none'.",
+confidence:"HIGH — Demographics from care DB. ISO is published standard."},
+remediation:["Conduct vulnerable group assessment with geriatric specialist","Fix alert_routing.yaml: add escalation chain (currently empty)","Redesign alerts for elderly (current ack rate: 34% vs 95% benchmark)","Address 12,375 missed medication alerts — direct health consequences"]}
+];
+
+// ==================== STATE ====================
+let sessions=JSON.parse(JSON.stringify(allSessions));
+let dashCatFilter="ALL",dashSevFilter="ALL";
+let sevF=new Set(["CRITICAL","HIGH","MEDIUM"]),detF=new Set(["DETECTED","UNDETECTED"]),monSort="time";
+
+function go(pg,tab){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+    document.getElementById('pg-'+pg).classList.add('on');
+    if(tab)tab.classList.add('on');
+    if(pg==='arch'){}else if(pg==='dash')renderDash();else if(pg==='inv')renderInv();else if(pg==='mon')renderMon();else if(pg==='guide')renderGuide();
+}
+
+// ==================== DASHBOARD ====================
+function renderDash(){
+    const fs=dashSevFilter==="ALL"?sessions:sessions.filter(s=>s.sev===dashSevFilter);
+    const catFiltered=dashCatFilter==="ALL"?fs:fs.filter(s=>{const kb=KB[s.vReq];return kb&&kb.cat===dashCatFilter});
+    const t=catFiltered.length,c=catFiltered.filter(s=>s.sev==="CRITICAL").length,h=catFiltered.filter(s=>s.sev==="HIGH").length,m=catFiltered.filter(s=>s.sev==="MEDIUM").length;
+    const u=catFiltered.reduce((a,s)=>a+s.users,0),det=catFiltered.filter(s=>s.detected).length;
+    const avg=t?(catFiltered.reduce((a,s)=>a+s.score,0)/t*100).toFixed(1):"0.0";
+
+    // Stats
+    document.getElementById('dStats').innerHTML=[sc("var(--accent)",t,"Total Findings"),sc("var(--red)",c,"Critical"),sc("var(--orange)",h,"High"),sc("var(--yellow)",m,"Medium"),sc("var(--purple)",allModels.length,"AI Models"),sc("var(--cyan)",fmn(u),"Affected Users"),sc("var(--green)",avg+"%","Avg Compliance"),sc("var(--blue)",det+"/"+t,"Detected")].join("");
+
+    // Category tabs
+    const cats=["ALL",...new Set(Object.values(KB).map(k=>k.cat))];
+    const catIcons={"Risk Management":"📋","Data Governance":"🗃️","Documentation":"📝","Logging":"📊","Transparency":"🔍","Human Oversight":"👁️","Accuracy & Security":"🔒","Deployer Obligations":"📖"};
+    const sevs=[{k:"ALL",l:"🔵 All",n:sessions.length},{k:"CRITICAL",l:"🔴 Critical",n:cntS("CRITICAL")},{k:"HIGH",l:"🟠 High",n:cntS("HIGH")},{k:"MEDIUM",l:"🟡 Medium",n:cntS("MEDIUM")}];
+    document.getElementById('dTabs').innerHTML=
+        sevs.map(s=>`<button class="ftab ${dashSevFilter===s.k?"on":""}" onclick="dashSevFilter='${s.k}';renderDash()">${s.l} <span class="fc">${s.n}</span></button>`).join("")+
+        `<span style="color:var(--border2);margin:0 4px">|</span>`+
+        cats.map(c=>{const n=c==="ALL"?sessions.length:sessions.filter(s=>{const kb=KB[s.vReq];return kb&&kb.cat===c}).length;
+        return`<button class="ftab ${dashCatFilter===c?"on":""}" onclick="dashCatFilter='${c}';renderDash()">${c==="ALL"?"📂 All Categories":(catIcons[c]||"📁")+" "+c} <span class="fc">${n}</span></button>`}).join("");
+
+    // Charts
+    const artC={},catC={};
+    catFiltered.forEach(s=>{artC[s.vReq]=(artC[s.vReq]||0)+1;const kb=KB[s.vReq];const cat=kb?kb.cat:"Other";catC[cat]=(catC[cat]||0)+1});
+    const sortedA=Object.entries(artC).sort((a,b)=>b[1]-a[1]);
+    const sortedC=Object.entries(catC).sort((a,b)=>b[1]-a[1]);
+    const mxA=sortedA.length?sortedA[0][1]:1,mxC=sortedC.length?sortedC[0][1]:1;
+    const catColors={"Risk Management":"var(--red)","Data Governance":"var(--orange)","Documentation":"var(--yellow)","Logging":"var(--cyan)","Transparency":"var(--blue)","Human Oversight":"var(--purple)","Accuracy & Security":"var(--green)","Deployer Obligations":"var(--lime)"};
+
+    document.getElementById('dCharts').innerHTML=`
+        <div class="chbox"><h4>📊 Violations by Article <span style="font-size:10px;color:var(--text3);margin-left:8px">${sortedA.length} articles</span></h4>
+        ${sortedA.map(([a,n])=>{const kb=KB[a];const hasCrit=catFiltered.filter(s=>s.vReq===a).some(s=>s.sev==="CRITICAL");const col=hasCrit?"var(--red)":"var(--orange)";
+        return`<div class="brow"><span class="blbl" title="${kb?kb.t:a}">${a}</span><div class="btrk" onclick="showTip('${a}',event)"><div class="bfil" style="width:${n/mxA*100}%;background:${col}">${n}${kb?" — "+kb.t:""}</div></div></div>`}).join("")||'<div style="padding:16px;color:var(--text3);text-align:center">No violations in this filter</div>'}</div>
+        <div class="chbox"><h4>📂 Violations by Category <span style="font-size:10px;color:var(--text3);margin-left:8px">${sortedC.length} categories</span></h4>
+        ${sortedC.map(([cat,n])=>{const col=catColors[cat]||"var(--accent)";const icon=catIcons[cat]||"📁";
+        return`<div class="brow"><span class="blbl">${icon} ${cat}</span><div class="btrk"><div class="bfil" style="width:${n/mxC*100}%;background:${col}">${n}</div></div></div>`}).join("")||'<div style="padding:16px;color:var(--text3);text-align:center">No violations in this filter</div>'}</div>`;
+
+    // Findings table
+    const tbl=[...catFiltered].sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,12);
+    document.getElementById('dTable').innerHTML=`<table style="width:100%;border-collapse:collapse;font-size:11px">
+    <tr style="text-align:left">${["ID","System","Article","Severity","Users","Violation","Status"].map(h=>`<th style="padding:8px;color:var(--text3);font-size:9px;text-transform:uppercase;border-bottom:1px solid var(--border)">${h}</th>`).join("")}</tr>
+    ${tbl.map(s=>`<tr style="cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04)" onclick="go('mon',document.querySelectorAll('.nav-tab')[2])">
+        <td style="padding:8px;font-weight:700;color:var(--white)">${s.id}</td>
+        <td style="padding:8px">${s.sys}</td>
+        <td style="padding:8px"><span class="atag" onclick="event.stopPropagation();showTip('${s.vReq}',event)">${s.vReq}</span></td>
+        <td style="padding:8px"><span class="sev s-${s.sev[0]}">${s.sev}</span></td>
+        <td style="padding:8px;font-weight:600">${fmn(s.users)}</td>
+        <td style="padding:8px;color:var(--text2);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.desc}</td>
+        <td style="padding:8px"><span class="db ${s.detected?"db-y":"db-n"}">${s.detected?"DETECTED":"OPEN"}</span></td>
+    </tr>`).join("")}</table>`;
+}
+
+// ==================== MODEL INVENTORY ====================
+function renderInv(){
+    const q=(document.getElementById('invQ').value||"").toLowerCase();
+    document.getElementById('invC').textContent=allModels.length;
+    document.getElementById('invBody').innerHTML=departments.map(dept=>{
+        const filtered=dept.models.filter(m=>!q||m.name.toLowerCase().includes(q)||m.provider.toLowerCase().includes(q)||m.purpose.toLowerCase().includes(q));
+        if(filtered.length===0&&q)return"";
+        const totalFindings=filtered.reduce((a,m)=>(m.findings.CRITICAL||0)+(m.findings.HIGH||0)+a,0);
+        const avgComp=filtered.length?(filtered.reduce((a,m)=>a+m.compliance,0)/filtered.length).toFixed(0):"—";
+        return`<div class="dept-section open">
+            <div class="dept-header" onclick="this.parentElement.classList.toggle('open')">
+                <h3>${dept.icon} ${dept.name} <span style="font-size:11px;color:var(--text3);font-weight:400;margin-left:6px">${filtered.length} models</span></h3>
+                <div class="dh-r">
+                    <span style="font-size:10px;color:var(--text3)">Avg Compliance: <b style="color:${avgComp<30?"var(--red)":avgComp<50?"var(--orange)":"var(--yellow)"}">${avgComp}%</b></span>
+                    ${totalFindings>0?`<span style="font-size:10px;color:var(--red)">${totalFindings} findings</span>`:""}
+                    <span class="dept-arrow">▸</span>
+                </div>
+            </div>
+            <div class="dept-body">
+                <p style="font-size:11px;color:var(--text3);margin-bottom:12px">${dept.desc}</p>
+                <div class="mdl-grid">${filtered.map(m=>{
+                    const ft=(m.findings.CRITICAL||0)+(m.findings.HIGH||0);
+                    const cc=m.compliance<20?"var(--red)":m.compliance<40?"var(--orange)":"var(--yellow)";
+                    return`<div class="mdl-card r-${m.risk}" onclick="openMdl('${m.id}')">
+                        <div class="mdl-h"><div><div class="mdl-name">${m.name} <span style="color:var(--text3);font-size:10px;font-weight:400">${m.ver}</span></div><div class="mdl-prov">${m.provider} · ${m.owner}</div></div><span class="mdl-st st-${m.status.slice(0,4)}">${m.status}</span></div>
+                        <div style="font-size:11px;color:var(--text2);margin:4px 0">${m.purpose}</div>
+                        <div class="mdl-meta"><div><span>Decisions</span><span>${fmn(m.decisions)}</span></div><div><span>Users</span><span>${fmn(m.users)}</span></div><div><span>Last Audit</span><span>${m.lastAudit}</span></div><div><span>Risk Level</span><span style="color:${m.risk==="high"?"var(--red)":"var(--yellow)"}">${m.risk.toUpperCase()}</span></div></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:11px">Compliance: <b style="color:${cc}">${m.compliance}%</b></span>${ft>0?`<div class="mdl-findings">${m.findings.CRITICAL?`<span class="mfp cr">${m.findings.CRITICAL} Critical</span>`:""} ${m.findings.HIGH?`<span class="mfp hi">${m.findings.HIGH} High</span>`:""}</div>`:""}</div>
+                        <div class="cbar"><div class="cfil" style="width:${m.compliance}%;background:${cc}"></div></div>
+                        <div class="mdl-benefits"><div class="mdl-brow"><span style="color:var(--text3)">💰 Savings</span><span class="mdl-bval">${m.benefits.savings}</span></div><div class="mdl-brow"><span style="color:var(--text3)">⚡ Throughput</span><span class="mdl-bval">${m.benefits.throughput}</span></div></div>
+                    </div>`}).join("")}</div>
+            </div>
+        </div>`}).join("");
+}
+
+function openMdl(id){
+    const m=allModels.find(x=>x.id===id);if(!m)return;
+    const mf=sessions.filter(s=>s.mdl===id);
+    const cc=m.compliance<20?"var(--red)":m.compliance<40?"var(--orange)":"var(--yellow)";
+    const verdict=m.compliance>=60?"MAINTAIN":"FIX & KEEP";
+    const vc=m.compliance>=60?"var(--green)":"var(--yellow)";
+    document.getElementById('mdlContent').innerHTML=`
+        <button class="mc" onclick="document.getElementById('mdlModal').classList.remove('on')">✕</button>
+        <h2 style="color:var(--white);font-size:18px;margin-bottom:4px">${m.name} ${m.ver}</h2>
+        <p style="color:var(--text3);font-size:11px">${m.provider} · ${m.owner} · ${m.purpose}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--red)">
+                <h4 style="color:var(--red);font-size:11px;margin-bottom:8px">⚠️ RISKS & VIOLATIONS</h4>
+                ${m.articles.map(a=>{const kb=KB[a];return`<div style="font-size:10px;padding:3px 0;color:var(--text)">🔴 <span class="atag" onclick="showTip('${a}',event)" style="font-size:9px">${a}</span> ${kb?kb.t:""}</div>`}).join("")||'<div style="font-size:10px;color:var(--text3)">No violations detected</div>'}
+                <div style="margin-top:6px;font-size:10px"><span style="color:var(--text3)">Protected Attributes:</span><br>${m.protected.map(p=>`<span style="color:var(--orange)">⚠️ ${p}</span><br>`).join("")}</div>
+            </div>
+            <div style="background:var(--bg);border-radius:8px;padding:12px;border-left:3px solid var(--lime)">
+                <h4 style="color:var(--lime);font-size:11px;margin-bottom:8px">💰 BUSINESS VALUE</h4>
+                ${Object.entries(m.benefits).map(([k,v])=>`<div style="font-size:10px;padding:3px 0;display:flex;justify-content:space-between"><span style="color:var(--text3)">${k}</span><span style="color:var(--lime);font-weight:700">${v}</span></div>`).join("")}
+                <div style="margin-top:6px;font-size:10px"><span style="color:var(--text3)">Tech:</span> ${m.tech}<br><span style="color:var(--text3)">Regulations:</span> ${m.regs.join(", ")}</div>
+            </div>
+        </div>
+        <div style="background:var(--bg);border-radius:8px;padding:12px;text-align:center;border:1px solid ${vc};margin-bottom:14px">
+            <div style="font-size:10px;color:var(--text3)">⚖️ RECOMMENDATION</div>
+            <div style="font-size:18px;font-weight:800;color:${vc}">${verdict}</div>
+            <div style="font-size:10px;color:var(--text2)">${m.compliance<40?"High-value model with fixable gaps":"Model meets most requirements"}</div>
+        </div>
+        <h4 style="color:var(--white);font-size:13px;margin-bottom:8px">🔍 Findings (${mf.length})</h4>
+        ${mf.map(s=>`<div style="background:var(--bg);border-radius:8px;padding:12px;margin-bottom:6px;border-left:3px solid ${s.sev==="CRITICAL"?"var(--red)":"var(--orange)"}">
+            <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--white);font-size:11px">${s.id}</b> <span class="atag" style="font-size:9px" onclick="showTip('${s.vReq}',event)">${s.vReq}</span> <span class="sev s-${s.sev[0]}">${s.sev}</span></div>
+            <p style="font-size:10px;color:var(--text2);margin-top:4px">${s.desc}</p>
+        </div>`).join("")||'<div style="padding:16px;text-align:center;color:var(--text3)">No findings</div>'}`;
+    document.getElementById('mdlModal').classList.add('on');
+}
+
+// ==================== COMPLIANCE MONITOR ====================
+function renderMon(){
+    document.getElementById('monC').textContent=sessions.length;
+    const t=sessions.length,c=cntS("CRITICAL"),h=cntS("HIGH"),m=cntS("MEDIUM"),u=sessions.reduce((a,s)=>a+s.users,0),det=sessions.filter(s=>s.detected).length;
+    const avg=(sessions.reduce((a,s)=>a+s.score,0)/t*100).toFixed(1);
+    document.getElementById('mStats').innerHTML=[sc("var(--blue)",t,"Sessions"),sc("var(--red)",c,"Critical"),sc("var(--orange)",h,"High"),sc("var(--yellow)",m,"Medium"),sc("var(--purple)",fmn(u),"Affected Users"),sc("var(--green)",avg+"%","Avg Compliance"),sc("var(--cyan)",det+"/"+t,"Detected")].join("");
+
+    // Sidebar
+    const arts=[...new Set(sessions.map(s=>s.vReq))].sort();
+    document.getElementById('mSide').innerHTML=`
+        <div class="fg"><h4>⚡ Severity</h4>${["CRITICAL","HIGH","MEDIUM"].map(s=>`<label><input type=checkbox ${sevF.has(s)?"checked":""} onchange="sevF.has('${s}')?sevF.delete('${s}'):sevF.add('${s}');renderMon()"> ${{CRITICAL:"🔴",HIGH:"🟠",MEDIUM:"🟡"}[s]} ${s} <span class="fcn">${cntS(s)}</span></label>`).join("")}</div>
+        <div class="fg"><h4>📜 Article</h4>${arts.map(a=>`<label><input type=checkbox checked data-art="${a}" onchange="renderMon()"> ${a} <span class="fcn">${sessions.filter(s=>s.vReq===a).length}</span></label>`).join("")}</div>
+        <div class="fg"><h4>🔎 Detection</h4>${["DETECTED","UNDETECTED"].map(d=>`<label><input type=checkbox ${detF.has(d)?"checked":""} onchange="detF.has('${d}')?detF.delete('${d}'):detF.add('${d}');renderMon()"> ${d==="DETECTED"?"🟢":"🔴"} ${d}</label>`).join("")}</div>
+        <div class="fg"><h4>Sort</h4><select onchange="monSort=this.value;renderMon()"><option value="time">Latest</option><option value="sev">Severity</option><option value="users">Users</option></select></div>`;
+
+    // Cards
+    const ca=[...document.querySelectorAll('[data-art]:checked')].map(c=>c.dataset.art);
+    let fl=sessions.filter(s=>sevF.has(s.sev)&&detF.has(s.detected?"DETECTED":"UNDETECTED")&&(ca.length===0||ca.includes(s.vReq)));
+    const so={CRITICAL:0,HIGH:1,MEDIUM:2};
+    if(monSort==="sev")fl.sort((a,b)=>so[a.sev]-so[b.sev]);
+    else if(monSort==="users")fl.sort((a,b)=>b.users-a.users);
+    else fl.sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+
+    document.getElementById('mList').innerHTML=fl.map(s=>{
+        const kb=KB[s.vReq];const cc=s.score<.2?"var(--red)":s.score<.4?"var(--orange)":"var(--yellow)";
+        const d=s.detection;
+        return`<div class="card ${s.detected?"det":""}" onclick="this.classList.toggle('open')">
+            <div class="ct"><div class="ct-l"><div class="cid">${s.id} — ${s.sys}</div><div class="csub">${s.prov} → ${s.deployer} · ${fmn(s.users)} users</div></div>
+            <div class="ct-r"><span class="atag" onclick="event.stopPropagation();showTip('${s.vReq}',event)">${s.vReq}</span><span class="db ${s.detected?"db-y":"db-n"}">${s.detected?"DETECTED":"UNDETECTED"}</span><span class="sev s-${s.sev[0]}">${s.sev}</span></div></div>
+            <div class="cb">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;font-size:11px">
+                    <div><span style="color:var(--text3)">Time:</span> ${new Date(s.ts).toLocaleString()}</div>
+                    <div><span style="color:var(--text3)">Users:</span> ${s.users.toLocaleString()}</div>
+                    <div><span style="color:var(--text3)">Purpose:</span> ${s.purpose}</div>
+                    <div><span style="color:var(--text3)">Type:</span> ${s.vType}</div>
+                </div>
+                <div class="vbox"><h5>⚠️ ${s.vReq} — ${s.vType}</h5><p>${s.desc}</p></div>
+
+                <div class="reason"><h5>🔍 Detection Reasoning — How was this found?</h5>
+                    <div style="font-size:9px;color:var(--text3);margin-bottom:6px"><b>Method:</b> ${d.method}</div>
+                    ${d.steps.map((st,i)=>`<div class="rstep"><div class="rn">${i+1}</div><div><b>Check:</b> ${st.check}<br><span class="${st.pass?"pass":"fail"}">${st.pass?"✅ PASS":"❌ FAIL"}:</span> ${st.result}</div></div>`).join("")}
+                    <div class="rv">📋 ${d.verdict}</div>
+                    <div style="font-size:9px;color:var(--text3);margin-top:4px">🎯 <b>Confidence:</b> ${d.confidence}</div>
+                </div>
+
+                <div class="dsrc"><h6>📎 Data Sources</h6><p><b>Primary:</b> ${s.evidence.source}</p></div>
+
+                ${kb?`<div class="abox"><h5>${kb.icon} ${s.vReq} — ${kb.t}</h5><div class="al">"${kb.legal}"</div><div class="ap">✅ ${kb.plain}</div><div class="ae">🔍 ${kb.ex}</div></div>`:""}
+
+                <div class="evi"><h6>📋 Raw Evidence (system-extracted data)</h6><pre>${JSON.stringify(s.evidence,null,2)}</pre></div>
+
+                <div class="rem"><h5>🔧 Remediation Actions</h5><ol>${s.remediation.map(r=>`<li>${r}</li>`).join("")}</ol></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                    <span style="font-size:10px;color:var(--text3)">Compliance: ${(s.score*100).toFixed(0)}% · Model: ${s.mdl}</span>
+                    <button class="btn btn-p" style="font-size:10px;padding:5px 12px" onclick="event.stopPropagation();openReport('${s.id}')">📋 Full Report</button>
+                </div>
+                <div class="cbar"><div class="cfil" style="width:${s.score*100}%;background:${cc}"></div></div>
+            </div></div>`;
+    }).join("");
+}
+
+// ==================== FULL REPORT MODAL ====================
+function openReport(id){
+    const s=sessions.find(x=>x.id===id);if(!s)return;
+    const kb=KB[s.vReq];const d=s.detection;
+    const sevC={CRITICAL:"var(--red)",HIGH:"var(--orange)",MEDIUM:"var(--yellow)"};
+    const cc=sevC[s.sev]||"var(--text3)";
+    const mdl=allModels.find(m=>m.id===s.mdl);
+
+    document.getElementById('rptContent').innerHTML=`
+        <button class="mc" onclick="document.getElementById('rptModal').classList.remove('on')">✕</button>
+
+        <div style="border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div>
+                    <h2 style="color:${cc};font-size:20px;margin-bottom:4px">${s.id} — ${s.sys}</h2>
+                    <p style="color:var(--text3);font-size:12px">${s.prov} → ${s.deployer}</p>
+                </div>
+                <span class="sev s-${s.sev[0]}" style="font-size:12px;padding:4px 14px">${s.sev}</span>
+            </div>
+        </div>
+
+        <!-- Info Grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;font-size:12px">
+            <div><span style="color:var(--text3)">Provider</span><br><b style="color:var(--white)">${s.prov}</b></div>
+            <div><span style="color:var(--text3)">Deployer</span><br><b style="color:var(--white)">${s.deployer}</b></div>
+            <div><span style="color:var(--text3)">Purpose</span><br>${s.purpose}</div>
+            <div><span style="color:var(--text3)">Affected Users</span><br><b style="color:var(--white)">${s.users.toLocaleString()}</b></div>
+            <div><span style="color:var(--text3)">Timestamp</span><br>${new Date(s.ts).toLocaleString()}</div>
+            <div><span style="color:var(--text3)">Compliance Score</span><br><b style="color:${cc}">${(s.score*100).toFixed(1)}%</b></div>
+            ${mdl?`<div><span style="color:var(--text3)">Model</span><br><b style="color:var(--white)">${mdl.name} ${mdl.ver}</b></div>
+            <div><span style="color:var(--text3)">Risk Level</span><br><b style="color:var(--red)">${(mdl.risk||"").toUpperCase()}</b></div>
+            <div><span style="color:var(--text3)">Total Decisions</span><br><b style="color:var(--white)">${mdl.decisions.toLocaleString()}</b></div>`:""}
+        </div>
+
+        <!-- Violation -->
+        <div class="vbox" style="border-color:${cc}">
+            <h5 style="color:${cc}">⚠️ Violation: ${s.vReq} — ${s.vType}</h5>
+            <p style="font-size:12px;line-height:1.7">${s.desc}</p>
+        </div>
+
+        <!-- Detection Reasoning -->
+        <div class="reason" style="margin-top:12px">
+            <h5>🔍 Detection Reasoning Chain — How Was This Found?</h5>
+            <div style="font-size:10px;color:var(--text3);margin-bottom:8px"><b>Method:</b> ${d.method}</div>
+            ${d.steps.map((st,i)=>`<div class="rstep" style="margin-bottom:10px">
+                <div class="rn">${i+1}</div>
+                <div style="flex:1">
+                    <div style="font-size:11px"><b style="color:var(--white)">Check:</b> ${st.check}</div>
+                    <div style="font-size:11px;margin-top:4px"><span class="${st.pass?"pass":"fail"}">${st.pass?"✅ PASS":"❌ FAIL"}:</span> ${st.result}</div>
+                </div>
+            </div>`).join("")}
+            <div class="rv" style="font-size:11px">📋 ${d.verdict}</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:6px">🎯 <b>Confidence:</b> ${d.confidence}</div>
+        </div>
+
+        <!-- Data Sources -->
+        <div class="dsrc" style="margin-top:12px">
+            <h6>📎 Data Sources</h6>
+            <p style="font-size:11px"><b>Primary:</b> ${s.evidence.source}</p>
+        </div>
+
+        <!-- Article Explanation -->
+        ${kb?`<div class="abox" style="margin-top:12px">
+            <h5>${kb.icon} What is ${s.vReq}? — ${kb.t}</h5>
+            <div class="al" style="font-size:11px">"${kb.legal}"</div>
+            <div class="ap" style="font-size:12px">✅ <b style="color:var(--white)">Plain English:</b> ${kb.plain}</div>
+            <div class="ae" style="font-size:11px">🔍 <b>Example:</b> ${kb.ex}</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:6px">Category: <b style="color:#818cf8">${kb.cat}</b></div>
+        </div>`:""}
+
+        <!-- Raw Evidence -->
+        <div style="margin-top:12px">
+            <h4 style="color:var(--white);font-size:13px;margin-bottom:8px">📋 Raw Evidence <span style="font-size:10px;color:var(--text3);font-weight:400">(system-extracted data only — no analyst labels)</span></h4>
+            <div class="evi"><pre style="font-size:10px;max-height:400px">${JSON.stringify(s.evidence,null,2)}</pre></div>
+        </div>
+
+        <!-- Remediation -->
+        <div class="rem" style="margin-top:12px">
+            <h5>🔧 Evidence-Derived Remediation Actions</h5>
+            <p style="font-size:10px;color:var(--text3);margin-bottom:6px">Each action is derived from the specific evidence and detection findings — not a generic checklist.</p>
+            <ol style="font-size:11px;line-height:2">${s.remediation.map(r=>`<li style="margin-bottom:4px">${r}</li>`).join("")}</ol>
+        </div>
+
+        <!-- Model link -->
+        ${mdl?`<div style="margin-top:12px;padding:12px;background:var(--bg);border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:11px"><span style="color:var(--text3)">Model:</span> <b style="color:var(--white)">${mdl.name} ${mdl.ver}</b> · ${mdl.provider} · Compliance: <b style="color:${cc}">${mdl.compliance}%</b></div>
+            <button class="btn btn-g" style="font-size:10px" onclick="document.getElementById('rptModal').classList.remove('on');openMdl('${mdl.id}')">View Model →</button>
+        </div>`:""}
+    `;
+    document.getElementById('rptModal').classList.add('on');
+}
+
+// ==================== GUIDE ====================
+function renderGuide(){
+    const cats=[...new Set(Object.values(KB).map(k=>k.cat))];
+    document.getElementById('guideBody').innerHTML=cats.map(cat=>`
+        <h3 style="color:var(--accent);font-size:13px;margin:16px 0 8px;border-bottom:1px solid var(--border);padding-bottom:4px">${cat} (${Object.values(KB).filter(v=>v.cat===cat).length} articles)</h3>
+        ${Object.entries(KB).filter(([,v])=>v.cat===cat).map(([k,v])=>`
+            <div class="gcard" onclick="this.classList.toggle('open')"><div class="ga"><h4>${v.icon} ${k} — ${v.t}</h4><span>▸</span></div>
+            <div class="gcb">
+                <div style="font-size:11px;color:var(--text2);font-style:italic;padding:8px;background:var(--bg3);border-radius:4px;border-left:2px solid var(--red);margin-bottom:6px;line-height:1.5">"${v.legal}"</div>
+                <div style="font-size:11px;color:var(--lime);line-height:1.6">✅ <b style="color:var(--white)">Plain English:</b> ${v.plain}</div>
+                <div style="font-size:10px;color:#fb923c;margin-top:6px;padding:6px;background:#1c1207;border-radius:4px">🔍 ${v.ex}</div>
+                <div style="font-size:9px;color:var(--text3);margin-top:4px">Violations in data: <b style="color:var(--white)">${sessions.filter(s=>s.vReq===k).length}</b></div>
+            </div></div>`).join("")}`).join("");
+}
+
+// ==================== SCAN ====================
+async function runScan(){
+    const ov=document.getElementById('scOv'),pf=document.getElementById('spF'),st=document.getElementById('sSt'),lg=document.getElementById('sLg');
+    ov.classList.add('on');document.getElementById('scB').textContent="⏳";document.getElementById('stP').className="pill pill-y";document.getElementById('stP').textContent="● SCANNING";lg.innerHTML="";
+    addL(lg,"Loading "+Object.keys(KB).length+" EU AI Act rules...","i");await w(400);addL(lg,"Connecting to "+allModels.length+" AI systems...","i");await w(300);
+    let det=0;
+    for(let i=0;i<sessions.length;i++){        const s=sessions[i],pct=((i+1)/sessions.length*100).toFixed(0);
+        pf.style.width=pct+"%";st.textContent=`Scanning ${s.sys} (${pct}%)...`;
+        await w(80+Math.random()*150);
+        s.detected=true;det++;
+        addL(lg,`🔴 ${s.id} | ${s.sys} → ${s.vReq} [${s.sev}]`,"v");
+    }
+    pf.style.width="100%";st.textContent=`✅ Complete: ${det}/${sessions.length} violations detected`;
+    addL(lg,`\n✅ Scan complete. ${det} violations found.`,"p");
+    document.getElementById('scB').textContent="✅";document.getElementById('stP').className="pill pill-g";document.getElementById('stP').textContent="● LIVE";
+    await w(1800);ov.classList.remove('on');document.getElementById('scB').textContent="▶ Run Scan";
+    renderDash();renderMon();
+}
+function addL(el,t,c){const d=document.createElement('div');d.className="sl sl-"+c;d.textContent=t;el.appendChild(d);el.scrollTop=el.scrollHeight}
+function w(ms){return new Promise(r=>setTimeout(r,ms))}
+
+// ==================== TOOLTIP ====================
+let tipEl=null;
+function showTip(k,ev){
+    ev.stopPropagation();ev.preventDefault();if(tipEl){tipEl.remove();tipEl=null}
+    const kb=KB[k];if(!kb)return;const d=document.createElement('div');d.className='tip';
+    d.innerHTML=`<button onclick="this.parentElement.remove()" style="float:right;background:none;border:none;color:var(--text3);font-size:16px;cursor:pointer">✕</button>
+        <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:3px">${kb.icon} ${k}</div>
+        <div style="font-size:12px;font-weight:600;color:var(--white);margin-bottom:6px">${kb.t}</div>
+        <div style="font-size:10px;color:var(--text2);font-style:italic;padding:8px;background:var(--bg);border-radius:5px;border-left:2px solid var(--red);margin-bottom:6px;line-height:1.4">${kb.legal}</div>
+        <div style="font-size:11px;color:var(--lime);line-height:1.5;margin-bottom:6px">✅ <b style="color:var(--white)">Plain English:</b> ${kb.plain}</div>
+        <div style="font-size:10px;color:#fb923c;padding:6px;background:#1c1207;border-radius:4px">🔍 ${kb.ex}</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:6px">Category: <b style="color:#818cf8">${kb.cat}</b></div>`;
+    d.style.left=Math.min(ev.clientX+5,innerWidth-420)+"px";d.style.top=Math.min(ev.clientY+5,innerHeight-350)+"px";
+    document.body.appendChild(d);tipEl=d;
+    setTimeout(()=>{const fn=e=>{if(!d.contains(e.target)){d.remove();tipEl=null;document.removeEventListener("click",fn)}};document.addEventListener("click",fn)},100);
+}
+
+// ==================== UTILITIES ====================
+function sc(c,v,l){return`<div class="sc" style="border-color:${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`}
+function cntS(s){return sessions.filter(x=>x.sev===s).length}
+function fmn(n){return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":n}
+function resetAll(){
+    sessions=JSON.parse(JSON.stringify(allSessions));
+    dashCatFilter="ALL";dashSevFilter="ALL";
+    sevF=new Set(["CRITICAL","HIGH","MEDIUM"]);detF=new Set(["DETECTED","UNDETECTED"]);
+    document.getElementById('scB').textContent="▶ Run Scan";
+    go('dash',document.querySelectorAll('.nav-tab')[0]);
+}
+document.getElementById('mdlModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+document.getElementById('rptModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+go('dash',document.querySelectorAll('.nav-tab')[1]);
+</script>
+</body>
+</html>
