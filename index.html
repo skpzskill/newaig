@@ -191,7 +191,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--
     <div class="nav-tabs">
         <button class="nav-tab" onclick="go('arch',this)">🏗️ Architecture</button>
         <button class="nav-tab on" onclick="go('dash',this)">📊 Dashboard</button>
-        <button class="nav-tab" onclick="go('inv',this)">📋 Model Inventory <span class="bc" id="invC">12</span></button>
+        <button class="nav-tab" onclick="go('inv',this)">📋 Model Inventory <span class="bc" id="invC">25</span></button>
         <button class="nav-tab" onclick="go('mon',this)">🔍 Compliance Monitor <span class="bc" id="monC">20</span></button>
         <button class="nav-tab" onclick="go('guide',this)">📖 EU AI Act Guide</button>
     </div>
@@ -415,7 +415,13 @@ const departments=[
 {name:"Credit & Lending",icon:"🏦",desc:"AI models for loan decisions, credit scoring, and financial risk assessment",
  models:[
   {id:"MDL-005",name:"QuickLoan AI",ver:"v3.2",provider:"FinAI Labs",owner:"Sarah Chen",purpose:"Automated loan approval/rejection decisions",risk:"high",status:"production",deploy:"2025-06-15",lastAudit:"2026-01-10",decisions:187432,users:85000,data:["Credit bureau","Employment records","Application data"],protected:["Age (direct)","Zip Code (proxy for race)","Gender"],compliance:38,findings:{CRITICAL:3,HIGH:2},articles:["Article 9(1)","Article 9(5)(a)","Article 10(5)","Article 14(4)"],benefits:{savings:"$2.3M/yr",throughput:"12K decisions/day",accuracy:"94% vs 71% manual"},tech:"XGBoost + FastAPI",regs:["EU AI Act","ECOA","FCRA"]},
-  {id:"MDL-006",name:"LoanApproval AI",ver:"v5.0",provider:"FinDecision Corp",owner:"Tom Harris",purpose:"Loan decisions with deployer-facing interface",risk:"high",status:"production",deploy:"2025-04-01",lastAudit:"2026-02-10",decisions:120000,users:120000,data:["Application forms","Credit history","Income verification"],protected:["Income level","Employment type"],compliance:20,findings:{CRITICAL:0,HIGH:2},articles:["Article 9(5)(c)","Article 14(4)"],benefits:{savings:"$1.8M/yr",throughput:"5K decisions/day",accuracy:"91% alignment"},tech:"Ensemble RF + Django",regs:["EU AI Act","ECOA"]}
+  {id:"MDL-006",name:"LoanApproval AI",ver:"v5.0",provider:"FinDecision Corp",owner:"Tom Harris",purpose:"Loan decisions with deployer-facing interface",risk:"high",status:"production",deploy:"2025-04-01",lastAudit:"2026-02-10",decisions:120000,users:120000,data:["Application forms","Credit history","Income verification"],protected:["Income level","Employment type"],compliance:20,findings:{CRITICAL:0,HIGH:2},articles:["Article 9(5)(c)","Article 14(4)"],benefits:{savings:"$1.8M/yr",throughput:"5K decisions/day",accuracy:"91% alignment"},tech:"Ensemble RF + Django",regs:["EU AI Act","ECOA"]},
+  {id:"MDL-018",name:"CreditScore AI",ver:"v2.8",provider:"ScoreLogic Inc",owner:"Michael Zhang",purpose:"Credit score calculation and risk assessment",risk:"high",status:"production",deploy:"2025-09-20",lastAudit:"2026-02-11",decisions:450000,users:200000,data:["Payment history","Debt levels","Credit inquiries","Income data"],protected:["Age","Marital status","Location"],compliance:45,findings:{CRITICAL:1,HIGH:1},articles:["Article 10(5)","Article 13(1)"],benefits:{savings:"$1.5M/yr",throughput:"50K scores/day",accuracy:"92% correlation"},tech:"Deep Learning + PostgreSQL",regs:["EU AI Act","FCRA","GDPR"]},
+  {id:"MDL-019",name:"MortgageAssist AI",ver:"v4.1",provider:"HomeFinance Pro",owner:"Lisa Anderson",purpose:"Mortgage pre-qualification and rate estimation",risk:"high",status:"production",deploy:"2025-08-10",lastAudit:"2026-02-08",decisions:85000,users:42000,data:["Income verification","Employment records","Property appraisals"],protected:["Race (inferred)","Gender (name analysis)","Family status"],compliance:52,findings:{CRITICAL:0,HIGH:1},articles:["Article 9(9)"],benefits:{savings:"$2.1M/yr",throughput:"3K pre-qual/day",accuracy:"87% approval match"},tech:"Gradient Boosting + Spring Boot",regs:["EU AI Act","TRID","ECOA"]},
+  {id:"MDL-020",name:"FraudDetect Finance AI",ver:"v3.5",provider:"SecureBank Systems",owner:"Robert Brown",purpose:"Real-time credit card fraud detection",risk:"high",status:"production",deploy:"2025-11-05",lastAudit:"2026-02-12",decisions:12000000,users:3500000,data:["Transaction history","Merchant data","Behavioral patterns"],protected:["None identified"],compliance:68,findings:{CRITICAL:0,HIGH:0},articles:[],benefits:{savings:"$8.2M/yr fraud prevented",throughput:"Real-time (ms)","accuracy":"99.2% detection"},tech:"LSTM + Redis",regs:["EU AI Act","PSD2"]},
+  {id:"MDL-021",name:"InvestmentAdvisor AI",ver:"v2.2",provider:"Wealth Analytics Corp",owner:"Jennifer Park",purpose:"Automated investment portfolio recommendations",risk:"high",status:"staging",deploy:"—",lastAudit:"2026-01-25",decisions:0,users:0,data:["Risk profile","Investment history","Market data"],protected:["Income level","Age","Investment experience"],compliance:35,findings:{CRITICAL:2,HIGH:0},articles:["Article 9(1)","Article 11(1)"],benefits:{savings:"$3.5M/yr (projected)",throughput:"1K portfolios/day",accuracy:"Pending validation"},tech:"Reinforcement Learning + TensorFlow",regs:["EU AI Act","MiFID II"]},
+  {id:"MDL-022",name:"DebtCollection AI",ver:"v1.9",provider:"Collections Dynamics",owner:"Marcus Johnson",purpose:"Debt collection prioritization and outreach optimization",risk:"high",status:"production",deploy:"2025-10-01",lastAudit:"2026-02-09",decisions:2500000,users:500000,data:["Debt records","Payment capacity","Contact history"],protected:["Employment status","Medical history (inferred)"],compliance:28,findings:{CRITICAL:2,HIGH:1},articles:["Article 9(5)(b)","Article 27(1)"],benefits:{savings:"$4.8M/yr recovery",throughput:"50K outreach/day",accuracy:"73% collection rate"},tech:"XGBoost + Kafka",regs:["EU AI Act","FDCPA"]},
+  {id:"MDL-023",name:"RiskPricing AI",ver:"v3.6",provider:"DynamicPricing Inc",owner:"Sarah Williams",purpose:"Dynamic pricing and premium calculation for financial products",risk:"high",status:"production",deploy:"2025-07-15",lastAudit:"2026-02-10",decisions:650000,users:180000,data:["Customer profile","Historical behavior","Market conditions"],protected:["Demographics","Location","Loyalty status"],compliance:41,findings:{CRITICAL:0,HIGH:2},articles:["Article 10(5)","Article 13(1)"],benefits:{savings:"$3.2M/yr optimization",throughput:"15K pricing/day",accuracy:"94% retention"},tech:"Python ML + FastAPI",regs:["EU AI Act","GDPR","Unfair Contract Terms Act"]}
 ]},
 {name:"Healthcare & Medical",icon:"🏥",desc:"AI models for diagnostics, triage, and patient care",
  models:[
@@ -816,10 +822,23 @@ function openMdl(id){
         </div>
         <h4 style="color:var(--white);font-size:13px;margin-bottom:8px">🔍 Findings (${mf.length})</h4>
         ${mf.map(s=>`<div style="background:var(--bg);border-radius:8px;padding:12px;margin-bottom:6px;border-left:3px solid ${s.sev==="CRITICAL"?"var(--red)":"var(--orange)"}">
-            <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--white);font-size:11px">${s.id}</b> <span class="atag" style="font-size:9px" onclick="showTip('${s.vReq}',event)">${s.vReq}</span> <span class="sev s-${s.sev[0]}">${s.sev}</span></div>
-            <p style="font-size:10px;color:var(--text2);margin-top:4px">${s.desc}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:var(--white);font-size:11px">${s.id}</b> <span class="atag" style="font-size:9px" onclick="showTip('${s.vReq}',event)">${s.vReq}</span> <span class="sev s-${s.sev[0]}">${s.sev}</span></div>
+            <p style="font-size:10px;color:var(--text2);margin-bottom:8px">${s.desc}</p>
+            <button class="btn btn-p" style="font-size:9px;padding:4px 10px" onclick="event.stopPropagation();navigateToIssue('${s.id}')">📋 Check Full Report →</button>
         </div>`).join("")||'<div style="padding:16px;text-align:center;color:var(--text3)">No findings</div>'}`;
     document.getElementById('mdlModal').classList.add('on');
+}
+
+function navigateToIssue(sessionId){
+    document.getElementById('mdlModal').classList.remove('on');
+    go('mon',document.querySelectorAll('.nav-tab')[3]);
+    setTimeout(()=>{
+        const issueCard=document.querySelector(`[data-session-id="${sessionId}"]`);
+        if(issueCard){
+            issueCard.classList.add('open');
+            issueCard.scrollIntoView({behavior:'smooth',block:'center'});
+        }
+    },100);
 }
 
 // ==================== COMPLIANCE MONITOR ====================
@@ -848,7 +867,7 @@ function renderMon(){
     document.getElementById('mList').innerHTML=fl.map(s=>{
         const kb=KB[s.vReq];const cc=s.score<.2?"var(--red)":s.score<.4?"var(--orange)":"var(--yellow)";
         const d=s.detection;
-        return`<div class="card ${s.detected?"det":""}" onclick="this.classList.toggle('open')">
+        return`<div class="card ${s.detected?"det":""}" data-session-id="${s.id}" onclick="this.classList.toggle('open')">
             <div class="ct"><div class="ct-l"><div class="cid">${s.id} — ${s.sys}</div><div class="csub">${s.prov} → ${s.deployer} · ${fmn(s.users)} users</div></div>
             <div class="ct-r"><span class="atag" onclick="event.stopPropagation();showTip('${s.vReq}',event)">${s.vReq}</span><span class="db ${s.detected?"db-y":"db-n"}">${s.detected?"DETECTED":"UNDETECTED"}</span><span class="sev s-${s.sev[0]}">${s.sev}</span></div></div>
             <div class="cb">
